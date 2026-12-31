@@ -14,7 +14,7 @@ lake build PtolemaicTripodThresholds Verify
 ## Module Structure
 
 - `PtolemaicTripodThresholds/Basic.lean` — Finite rational sums (`sumFin`), pseudometrics (`IsPseudometric`), 4-point Ptolemy inequality (`IsPtolemaic`), 4-point CAT(0) Berg–Nikolaev squared-diagonal inequality (`IsBergNikolaev`), Zhou's continuous copositive capacity normalization (`IsMassAdmissible`), 3-leaf tripod metrics (`IsNormalizedTripod`), universal 2-site and 3-site mass-test inequalities (`mass_test_two_any`, `mass_test_three_any`), and Winters's closed-form ceiling (`tripod_sorted_bound`, `tripod_coloring_bound`).
-- `PtolemaicTripodThresholds/WedgeK4K3.lean` — Sharp unweighted connected 6-vertex threshold $n^* = 6$ on $G_{\#083} = K_4 \vee K_3$ (`6` vertices, `9` edges):
+- `PtolemaicTripodThresholds/WedgeK4K3.lean` — Sharp unweighted connected 6-vertex threshold $n^* = 6$ on `G#083` ($K_4 \vee K_3$, `6` vertices, `9` edges):
   - `wedgeK4K3_L3_upper_bound` & `wedgeK4K3_tripod_attains_49_div_8`: exhaustive kernel verification across all $3^6 = 729$ three-colorings plus canonical $(3,3,2)$ tripod attainment proving $L_3(K_4 \vee K_3) = \frac{49}{8}$.
   - `wedgeWitnessD_five_square_sos` & `wedgeK4K3_strict_ptolemaic_separation`: 5-square rational $LDL^\top$ sum-of-squares identity and full triangle + 4-point Ptolemy check proving $D^* = (\frac{33}{50}, \frac{33}{50}, \frac{33}{40}, \frac{33}{64}, \frac{33}{80})$ is admissible and achieves $W_{K_4 \vee K_3} : D^* = \frac{9801}{1600} = (\frac{99}{40})^2 > \frac{49}{8}$.
 - `PtolemaicTripodThresholds/DisjointK4K3.lean` — Sharp disconnected 7-vertex threshold $n_{\mathrm{disc}}^* = 7$ and three-way CAT(0) vs. Ptolemaic separation on $K_4 \sqcup K_3$:

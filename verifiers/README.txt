@@ -47,7 +47,7 @@ File Inventory:
          B_PZ(G) = L_3(G) for 70 connected 6-vertex simple graphs and 4 named
          7-vertex simple graphs (K_7, F_7^- = K_7 \ K_3, W_6, K_{3,4}), and
          partition audit of the remaining 41 primal-census 6-vertex graphs.
-       - 12-mutant adversarial negative-control --selftest calling the real
+       - 13-mutant adversarial negative-control --selftest calling the real
          validator functions directly.
 
   2. separation_witnesses_6v_7v.json

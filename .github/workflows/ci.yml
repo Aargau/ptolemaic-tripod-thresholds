@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Run standalone zero-float tripod threshold verifier (12-mutant selftest)
+      - name: Run standalone zero-float tripod threshold verifier (13-mutant selftest)
         run: python -I -B verifiers/verify_tripod_thresholds.py --selftest
 
       - name: Install elan and build zero-import Lean 4 (v4.37.1) formalization

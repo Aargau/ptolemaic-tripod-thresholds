@@ -413,7 +413,15 @@ def validate_separation_witness(
     }
 
 
-def validate_kkt_rank_certificate(kkt_rec: dict) -> int:
+def are_graphs_isomorphic_6v(W1: list[list[F]], W2: list[list[F]]) -> bool:
+    """Exact S_6 isomorphism check between two 6x6 rational weight matrices."""
+    for p in itertools.permutations(range(6)):
+        if all(W1[p[i]][p[j]] == W2[i][j] for i in range(6) for j in range(6)):
+            return True
+    return False
+
+
+def validate_kkt_rank_certificate(kkt_rec: dict, verify_reconstruction: bool = True) -> int:
     """Independently reconstruct and rank-audit the 32 x 21 linearized KKT + Ptolemy Jacobian at D_7*."""
     pairs = [(i, j) for i in range(7) for j in range(i + 1, 7)]
     if kkt_rec["pairs_order"] != [list(p) for p in pairs]:
@@ -455,7 +463,7 @@ def validate_kkt_rank_certificate(kkt_rec: dict) -> int:
             expected_rows.append(r)
 
     mat_q = [[parse_q(v) for v in row] for row in kkt_rec["matrix"]]
-    if mat_q != expected_rows:
+    if verify_reconstruction and mat_q != expected_rows:
         raise ValueError("KKT Jacobian matrix entries do not match reconstructed stationarity + Ptolemy equations")
 
     rk = matrix_rank_q(mat_q)
@@ -718,16 +726,20 @@ def build_named_7v_targets_q() -> list[tuple[str, list[list[F]]]]:
 # 5. 12-Mutant Negative-Control Adversarial Selftest
 # ============================================================================
 
-def _expect_reject(label: str, fn) -> None:
+def _expect_reject(label: str, fn, expected_substr: str = "") -> None:
     try:
         fn()
-    except (ValueError, KeyError):
+    except (ValueError, KeyError) as exc:
+        if expected_substr and expected_substr not in str(exc):
+            raise RuntimeError(
+                f"NEGATIVE-CONTROL BRANCH MISMATCH on {label!r}: expected {expected_substr!r}, got {str(exc)!r}"
+            ) from exc
         return
     raise RuntimeError(f"NEGATIVE-CONTROL FAILURE: Mutant {label!r} was NOT rejected!")
 
 
 def run_negative_control_selftest(sep_bundle: dict, lp_bundle: dict, conn6: list[list[list[F]]]) -> int:
-    """Run 12 real negative-control mutants calling the actual validator functions directly."""
+    """Run 13 real negative-control mutants calling the actual validator functions directly."""
     base_sep = sep_bundle["K4_wedge_K3_closed_form"]
     base_lp = lp_bundle["connected_6v_lp_certificates"][0]
     base_lp_W = conn6[int(base_lp["graph_id"])]
@@ -736,27 +748,28 @@ def run_negative_control_selftest(sep_bundle: dict, lp_bundle: dict, conn6: list
     _expect_reject(
         "M01_json_nonexact_token",
         lambda: load_json_zero_nonexact('{"bad": 1.25}'),
+        "Forbidden non-exact JSON numeric token",
     )
 
     # Mutant 2: Asymmetric distance matrix D
     m2 = copy.deepcopy(base_sep)
     m2["D"][0][1] = "17/25"
-    _expect_reject("M02_asymmetric_metric_D", lambda: validate_separation_witness(m2))
+    _expect_reject("M02_asymmetric_metric_D", lambda: validate_separation_witness(m2), "Asymmetric metric")
 
     # Mutant 3: Nonzero diagonal entry in D
     m3 = copy.deepcopy(base_sep)
     m3["D"][2][2] = "1/1000"
-    _expect_reject("M03_nonzero_diagonal_D", lambda: validate_separation_witness(m3))
+    _expect_reject("M03_nonzero_diagonal_D", lambda: validate_separation_witness(m3), "Nonzero metric diagonal")
 
     # Mutant 4: Triangle inequality violation (D[4][5] > D[1][4] + D[1][5] = 66/80 = 33/40)
     m4 = copy.deepcopy(base_sep)
     m4["D"][4][5] = m4["D"][5][4] = "7/8"
-    _expect_reject("M04_triangle_violation", lambda: validate_separation_witness(m4))
+    _expect_reject("M04_triangle_violation", lambda: validate_separation_witness(m4), "Triangle violation")
 
     # Mutant 5: Four-point Ptolemy violation with all triangle inequalities still valid
     m5 = copy.deepcopy(base_sep)
     m5["D"][0][4] = m5["D"][4][0] = "17/20"  # 17/20 <= 33/50 + 33/80 = 858/800, breaks Ptolemy on (0,1,4,5)
-    _expect_reject("M05_ptolemy_violation", lambda: validate_separation_witness(m5))
+    _expect_reject("M05_ptolemy_violation", lambda: validate_separation_witness(m5), "Ptolemy violation")
 
     # Mutant 6: Uniform scaling by 1601/1600 (preserves triangles & Ptolemy, pushes Z(D) = 1601/1600 > 1!)
     m6 = copy.deepcopy(base_sep)
@@ -766,7 +779,7 @@ def run_negative_control_selftest(sep_bundle: dict, lp_bundle: dict, conn6: list
                 m6["D"][i][j] = str(parse_q(m6["D"][i][j]) * F(1601, 1600))
     m6.pop("expected_Z", None)
     m6.pop("expected_WD", None)
-    _expect_reject("M06_copositive_Z_exceeds_1", lambda: validate_separation_witness(m6))
+    _expect_reject("M06_copositive_Z_exceeds_1", lambda: validate_separation_witness(m6), "Copositive normalization violated")
 
     # Mutant 7: Valid optimal (3,3,2) tripod metric on K_4 v K_3 (admissible, Z=1, but W:D == 49/8 == L_3)
     m7 = copy.deepcopy(base_sep)
@@ -781,47 +794,65 @@ def run_negative_control_selftest(sep_bundle: dict, lp_bundle: dict, conn6: list
                 m7["D"][i][j] = "7/16"
     m7.pop("expected_WD", None)
     m7.pop("p_star", None)
-    _expect_reject("M07_non_separating_tripod", lambda: validate_separation_witness(m7))
+    _expect_reject("M07_non_separating_tripod", lambda: validate_separation_witness(m7), "fails strict separation")
 
     # Mutant 8: Ptolemaic D_7* = (2/3, 3/4, 1/2) passed to CAT(0) Berg-Nikolaev validator
     m8 = copy.deepcopy(sep_bundle["K4_disjoint_K3_ptolemaic"])
     _expect_reject(
         "M08_berg_nikolaev_cat0_violation",
         lambda: validate_separation_witness(m8, check_berg_nikolaev=True),
+        "Berg-Nikolaev CAT(0) violation",
     )
 
-    # Mutant 9: Rank-deficient / corrupted KKT Jacobian matrix at D_7*
+    # Mutant 9: Corrupted KKT Jacobian matrix entry against reconstructed equations
     m9 = copy.deepcopy(sep_bundle["D7_star_kkt_jacobian"])
     m9["matrix"][4] = list(m9["matrix"][5])
-    _expect_reject("M09_kkt_jacobian_corruption", lambda: validate_kkt_rank_certificate(m9))
-
-    # Mutant 10: Negative LP dual multiplier
-    m10 = copy.deepcopy(base_lp)
-    m10["dual_rows"][0]["multiplier"] = "-1/16"
     _expect_reject(
-        "M10_lp_negative_dual_multiplier",
-        lambda: validate_deg2_lp_equality_cert(m10, expected_W=base_lp_W),
+        "M09_kkt_jacobian_reconstruction_mismatch",
+        lambda: validate_kkt_rank_certificate(m9),
+        "do not match reconstructed",
     )
 
-    # Mutant 11: Non-simplex vector in p_table (sum(p) != 1)
-    m11 = copy.deepcopy(lp_bundle["named_7v_lp_certificates"][0])
-    if not m11["p_table"]:
-        m11["p_table"] = [["1/7"] * 7]
-    m11["p_table"][0][0] = str(parse_q(m11["p_table"][0][0]) + F(1, 100))
+    # Mutant 10: Rank-20 deficient KKT Jacobian exercising matrix_rank_q < 21 branch directly
+    m10_rk = copy.deepcopy(sep_bundle["D7_star_kkt_jacobian"])
+    for r_idx in range(len(m10_rk["matrix"])):
+        m10_rk["matrix"][r_idx][20] = "0"
     _expect_reject(
-        "M11_lp_non_simplex_p_vector",
-        lambda: validate_deg2_lp_equality_cert(m11),
+        "M10_kkt_jacobian_rank_deficiency",
+        lambda: validate_kkt_rank_certificate(m10_rk, verify_reconstruction=False),
+        "failed full column rank 21: got rank 20",
     )
 
-    # Mutant 12: Dropped active LP dual row causing Positivstellensatz upper bound > L_3(G)
-    m12 = copy.deepcopy(lp_bundle["named_7v_lp_certificates"][0])
-    m12["dual_rows"] = m12["dual_rows"][1:]
+    # Mutant 11: Negative LP dual multiplier
+    m11_neg = copy.deepcopy(base_lp)
+    m11_neg["dual_rows"][0]["multiplier"] = "-1/16"
     _expect_reject(
-        "M12_lp_dual_bound_slack_breach",
-        lambda: validate_deg2_lp_equality_cert(m12),
+        "M11_lp_negative_dual_multiplier",
+        lambda: validate_deg2_lp_equality_cert(m11_neg, expected_W=base_lp_W),
+        "Non-positive dual multiplier",
     )
 
-    return 12
+    # Mutant 12: Non-simplex vector in p_table (sum(p) != 1)
+    m12_p = copy.deepcopy(lp_bundle["named_7v_lp_certificates"][0])
+    if not m12_p["p_table"]:
+        m12_p["p_table"] = [["1/7"] * 7]
+    m12_p["p_table"][0][0] = str(parse_q(m12_p["p_table"][0][0]) + F(1, 100))
+    _expect_reject(
+        "M12_lp_non_simplex_p_vector",
+        lambda: validate_deg2_lp_equality_cert(m12_p),
+        "Invalid simplex distribution",
+    )
+
+    # Mutant 13: Dropped active LP dual row on multi-row W_6 certificate causing dual_ub > L_3(W_6)
+    m13_ub = copy.deepcopy(lp_bundle["named_7v_lp_certificates"][2])
+    m13_ub["dual_rows"] = m13_ub["dual_rows"][1:]
+    _expect_reject(
+        "M13_lp_dual_bound_slack_breach",
+        lambda: validate_deg2_lp_equality_cert(m13_ub),
+        "exceeds L_3",
+    )
+
+    return 13
 
 
 # ============================================================================
@@ -830,7 +861,7 @@ def run_negative_control_selftest(sep_bundle: dict, lp_bundle: dict, conn6: list
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Zero-nonexact exact rational tripod threshold verifier.")
-    parser.add_argument("--selftest", action="store_true", help="Run 12-mutant negative-control selftest.")
+    parser.add_argument("--selftest", action="store_true", help="Run 13-mutant negative-control selftest.")
     args = parser.parse_args()
 
     script_path = Path(__file__).resolve()
@@ -865,7 +896,10 @@ def main() -> int:
     conn6, disc6 = enumerate_6v_simple_graphs_stdlib()
     print(f"[PASS] Canonical S_6 enumeration: {len(conn6)} connected + {len(disc6)} disconnected = {len(conn6) + len(disc6)} 6-vertex simple graphs")
 
-    # Verify G#083 is isomorphic to K_4 v K_3
+    # Verify G#083 is S_6-isomorphic to K_4 v K_3 and satisfies L_3 = 49/8
+    W_wedge_q = [[parse_q(v) for v in row] for row in sep_bundle["K4_wedge_K3_closed_form"]["W"]]
+    if not are_graphs_isomorphic_6v(conn6[83], W_wedge_q):
+        raise ValueError("Canonical graph G#083 is not S_6-isomorphic to K_4 v K_3")
     if exact_L3_q(conn6[83])[0] != F(49, 8):
         raise ValueError("Canonical graph G#083 does not have L_3 = 49/8")
 

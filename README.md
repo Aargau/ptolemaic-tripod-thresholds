@@ -14,7 +14,7 @@ For a finite nonnegatively edge-weighted graph $(V, W)$, let $L_3(W) \le \kappa_
      attained at $c^* = (0, 0, 1, 2, 1, 2)$ with cross-weights $(3, 3, 2)$ and arm lengths $(\frac{21}{32}, \frac{7}{32}, \frac{7}{32})$.
    - Closed-form Ptolemaic witness $D^* = (\frac{33}{50}, \frac{33}{50}, \frac{33}{40}, \frac{33}{64}, \frac{33}{80})$ from the $3$-parameter $S_3 \times S_2$ Ptolemaic family $(a, b, r) = (1, 1, \frac{5}{8})$ normalized by $Z = \frac{50}{33}$, admitting an exact five-square rational $LDL^\top$ sum-of-squares copositivity identity (hence also negative-type $\ell_2^2$) with $Z(D^*) = 1$ at $p^* = \frac{1}{33}(10, 5, 5, 5, 4, 4)$ and achieving
      $$B_{\mathrm{PZ}}(K_4 \vee K_3) \ge W_{K_4 \vee K_3} : D^* = \frac{9801}{1600} = \left(\frac{99}{40}\right)^2 = \frac{49}{8} + \frac{1}{1600} > \frac{49}{8}$$
-     (interior continuous $S_3 \times S_2$ family optimum $\ge 6.1262739048$).
+     (interior continuous $S_3 \times S_2$ family optimum $\ge 6.1262739047$, strictly interior rational witness $> 6.12627287$).
 
 2. **Sharp Disconnected $7$-Vertex Threshold ($n_{\mathrm{disc}}^* = 7$) and $\mathrm{CAT}(0)$ Separations on $K_4 \sqcup K_3$:**
    - **Exact Ptolemaic vs. Tripod Formulas on $K_4(1) \sqcup K_3(w)$ ($w > 0$):**
@@ -27,7 +27,7 @@ For a finite nonnegatively edge-weighted graph $(V, W)$, let $L_3(W) \le \kappa_
      $$\kappa_{\mathrm{CAT}(0)}^{S_4 \times S_3}(K_4 \sqcup K_3) \le \frac{3397}{544} = \frac{25}{4} - \frac{3}{544} < \frac{25}{4} = B_{\mathrm{PZ}}(K_4 \sqcup K_3).$$
 
 3. **Exact Positivstellensatz Equality Certificates and Evidence-Bounded $6$-Vertex Census:**
-   - Exact rational Degree-2 RLT / copositive / pair-SOC linear-programming dual certificates (`verifiers/deg2_lp_equality_certs.json`) prove $L_3(G) = \kappa_{\mathrm{CAT}(0)}(G) = B_{\mathrm{PZ}}(G)$ unconditionally on **$70$ of the $112$ connected $6$-vertex simple graphs** and on **$4$ named $7$-vertex simple graphs**:
+   - Exact rational Degree-2 RLT / copositive / pair-SOC linear-programming dual certificates (`verifiers/deg2_lp_equality_certs.json`) prove $L_3(G) = \kappa_{\mathrm{CAT}(0)}(G) = B_{\mathrm{PZ}}(G)$ unconditionally on **$70$ of the $112$ connected $6$-vertex simple graphs** (including $K_6$, $K_{2,2,2}$, $K_3 \square K_2$, $K_{3,3}$, and $C_6$) and on **$4$ named $7$-vertex simple graphs**:
      $$B_{\mathrm{PZ}}(K_7) = L_3(K_7) = \frac{49}{4}, \quad B_{\mathrm{PZ}}(F_7^-) = L_3(F_7^-) = \frac{49}{4}, \quad B_{\mathrm{PZ}}(W_6) = L_3(W_6) = \frac{75}{8}, \quad B_{\mathrm{PZ}}(K_{3,4}) = L_3(K_{3,4}) = 12.$$
    - On the remaining **$41$ connected $6$-vertex simple graphs**, multi-start GPU and cutting-plane SLSQP primal searches find zero excess above $L_3(G)$ (`0.00e+00` to $< 10^{-11}$), but exact upper-bound certificates for those $41$ graphs (and unrestricted non-symmetric $\kappa_{\mathrm{CAT}(0)}(K_4 \sqcup K_3) \stackrel{?}{<} \frac{25}{4}$) remain open (Open Problems 5.3 and 5.4).
 
@@ -36,7 +36,7 @@ For a finite nonnegatively edge-weighted graph $(V, W)$, let $L_3(W) \le \kappa_
 ## Repository Layout
 
 - `paper/ptolemaic_tripod_thresholds.tex` & `paper/ptolemaic_tripod_thresholds.pdf` — Manuscript source and compiled PDF.
-- `verifiers/verify_tripod_thresholds.py` — Pure-stdlib AST-enforced zero-float rational verifier (`12`-mutant `--selftest`).
+- `verifiers/verify_tripod_thresholds.py` — Pure-stdlib AST-enforced zero-float rational verifier (`13`-mutant `--selftest`).
 - `verifiers/separation_witnesses_6v_7v.json` & `verifiers/deg2_lp_equality_certs.json` — Uncompressed zero-float rational witnesses, KKT rank-`21` Jacobian, and `74` exact Positivstellensatz equality certificates (`< 210 KiB` per file).
 - `verifiers/README.txt` — Ancillary (`anc/`) manifest and reproduction guide.
 - `lean/` — Zero-import Lean 4 (`leanprover/lean4:v4.37.1` over `Init`) formalization of `16` exported theorems and `#print axioms` audit (`lean/Verify.lean`).
