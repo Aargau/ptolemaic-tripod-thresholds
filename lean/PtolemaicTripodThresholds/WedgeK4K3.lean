@@ -348,4 +348,53 @@ theorem wedgeK4K3_strict_ptolemaic_separation :
   have hLe := wedgeK4K3_L3_upper_bound d hTrip
   grind
 
+theorem wedgeWitnessD_violates_berg_nikolaev :
+    ¬ IsBergNikolaev 6 wedgeWitnessD := by
+  intro hBN
+  have h := hBN ⟨1, by omega⟩ ⟨4, by omega⟩ ⟨2, by omega⟩ ⟨5, by omega⟩
+  dsimp [wedgeWitnessD] at h
+  simp (config := { decide := true }) at h
+  grind
+
+def wedgeWitnessPStar (i : Fin 6) : Rat :=
+  match i.val with
+  | 0 => 10 / 33
+  | 1 => 5 / 33
+  | 2 => 5 / 33
+  | 3 => 5 / 33
+  | _ => 4 / 33
+
+def ratAbs (x : Rat) : Rat :=
+  if 0 ≤ x then x else -x
+
+theorem wedgeWitnessD_constant_potential_and_l1_radius :
+    (∀ i : Fin 6, 0 ≤ wedgeWitnessPStar i) ∧
+    sumFin 6 wedgeWitnessPStar = 1 ∧
+    (∀ i : Fin 6, sumFin 6 (fun j => wedgeWitnessD i j * wedgeWitnessPStar j) = 1 / 2) ∧
+    2 * sumFin 6 (fun i => sumFin 6 (fun j => wedgeWitnessPStar i * wedgeWitnessPStar j * wedgeWitnessD i j)) = 1 ∧
+    sumFin 6 (fun i => ratAbs (wedgeWitnessPStar i - 1 / 6)) = 3 / 11 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro i
+    rcases i with ⟨iv, hiv⟩
+    have hi : iv = 0 ∨ iv = 1 ∨ iv = 2 ∨ iv = 3 ∨ iv = 4 ∨ iv = 5 := by omega
+    rcases hi with rfl | rfl | rfl | rfl | rfl | rfl <;> dsimp [wedgeWitnessPStar] <;> grind
+  · simp only [sumFin6_eq, wedgeWitnessPStar]
+    grind
+  · intro i
+    rcases i with ⟨iv, hiv⟩
+    have hi : iv = 0 ∨ iv = 1 ∨ iv = 2 ∨ iv = 3 ∨ iv = 4 ∨ iv = 5 := by omega
+    (rcases hi with rfl | rfl | rfl | rfl | rfl | rfl) <;>
+      simp only [sumFin6_eq, wedgeWitnessD, wedgeWitnessPStar] <;>
+      simp (config := { decide := true }) <;>
+      grind
+  · simp only [sumFin6_eq, wedgeWitnessD, wedgeWitnessPStar]
+    simp (config := { decide := true })
+    grind
+  · simp only [sumFin6_eq, wedgeWitnessPStar, ratAbs]
+    have h0 : (0 : Rat) ≤ (10 / 33 : Rat) - 1 / 6 := by grind
+    have h1 : ¬ ((0 : Rat) ≤ (5 / 33 : Rat) - 1 / 6) := by grind
+    have h4 : ¬ ((0 : Rat) ≤ (4 / 33 : Rat) - 1 / 6) := by grind
+    simp only [h0, h1, h4, ite_true, ite_false]
+    grind
+
 end PtolemaicTripodThresholds

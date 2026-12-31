@@ -26,7 +26,7 @@
   linkcolor=blue!60!black,
   citecolor=blue!60!black,
   urlcolor=blue!60!black,
-  pdftitle={Sharp Vertex Thresholds and CAT(0) Separations for Simultaneous Tripod Covers of Ptolemaic Graph Relaxations},
+  pdftitle={Disconnected Seven-Vertex Thresholds, CAT(0) Euclidean-Cone Separations, and Formal Certificates for Simultaneous Tripod Covers of Ptolemaic Graph Relaxations},
   pdfauthor={Justin Bronder}
 }
 
@@ -46,19 +46,19 @@
 \newcommand{\BPZ}{B_{\mathrm{PZ}}}
 \newcommand{\kCAT}{\kappa_{\mathrm{CAT}(0)}}
 
-\title[Sharp Vertex Thresholds for Simultaneous Tripod Covers]{Sharp Vertex Thresholds and \texorpdfstring{$\mathrm{CAT}(0)$}{CAT(0)} Separations for Simultaneous Tripod Covers of Ptolemaic Graph Relaxations}
+\title[Disconnected Seven-Vertex Thresholds for Tripod Covers]{Disconnected Seven-Vertex Thresholds, CAT(0) Euclidean-Cone Separations, and Formal Certificates for Simultaneous Tripod Covers of Ptolemaic Graph Relaxations}
 
 \author{Justin Bronder}
 \address{Corabo Inc., San Jose, CA, USA (ORCID: 0009-0006-0452-8314)}
 \email{bronder@corabo.com}
-\date{December 30, 2026}
+\date{December 31, 2026}
 \subjclass[2020]{Primary 51K05, 05C12; Secondary 15A69, 90C22}
 \keywords{Ptolemaic inequality, CAT(0) spaces, simultaneous tripod covers, copositive programming, graph tensors, Berg--Nikolaev inequality, exact rational certificates, Lean 4}
 
 \begin{document}
 
 \begin{abstract}
-For a nonnegatively edge-weighted graph $(V, W)$, let $\BPZ(W)$, $\kCAT(W)$, and $L_3(W)$ denote the maximum edge pairing $W : D = \sum_{i < j} W_{ij} D_{ij}$ over symmetric pseudometrics normalized by Zhou's capacity $Z(D) = \max_{p \in \Delta_{|V|}} 2p^\top D p \le 1$ and satisfying Ptolemy's inequality, geodesic $\CAT$ embeddability, or three-site tripod structure. Wang, Cao, Li, and Gao proved $\BPZ(W) = L_3(W)$ for $|V| \le 5$, and Winters extended equality to all disconnected six-vertex weighted graphs. We determine both sharp vertex thresholds where simultaneous tripod covers fail. First, the connected threshold is $n^* = 6$: on the nine-edge clique-wedge $K_4 \vee K_3$, a closed-form Ptolemaic metric $D^*$ with a five-square rational sum-of-squares copositivity identity achieves $W : D^* = 9801/1600 > 49/8 = L_3(K_4 \vee K_3)$. Second, the disconnected threshold is $n_{\mathrm{disc}}^* = 7$: on $K_4 \sqcup K_3$, Pythagorean rational rays on the $\CAT$ cone $\mathrm{Cone}(K_{4,3})$ give $L_3(K_4 \sqcup K_3) = 49/8 < 10490/1681 \le \kCAT(K_4 \sqcup K_3)$, whereas $\BPZ(K_4 \sqcup K_3) = 25/4$ (ratio $49/48$ on $K_4(3) \sqcup K_3(4)$) while Berg--Nikolaev's $\CAT$ inequality caps $(S_4 \times S_3)$-invariant and local-box metrics at $\le 3397/544 < 25/4$. Exact rational degree-$2$ Positivstellensatz certificates prove $\BPZ(G) = L_3(G)$ on $70$ connected six-vertex simple graphs and on $K_7$, $F_7^- = K_7 \setminus K_3$, $W_6$, and $K_{3,4}$.
+For a nonnegatively edge-weighted graph $(V, W)$, let $L_3(W) \le \kCAT(W) \le \BPZ(W)$ denote the maximum edge pairing $W : D$ over symmetric pseudometrics normalized by Zhou's capacity $Z(D) \le 1$ and satisfying three-site tripod structure, geodesic $\CAT$ embeddability, or Ptolemy's inequality. Prior work settled $|V| \le 5$ (Wang, Cao, Li, and Gao), all simple graphs on $|V| \le 6$ (Tomar), all connected seven-vertex simple graphs (Rumiantsev), and all disconnected six-vertex weighted graphs (Winters), leaving isolate-free disconnected seven-vertex graphs open. We resolve this regime completely. On $K_4(1) \sqcup K_3(w)$, $L_3 = (4 + 3w)^2 / [4(1 + w)] < 4 + 9w/4 = \BPZ$ for all $w > 0$ (unweighted $49/8 < 25/4$; maximum ratio $49/48$ at $w = 4/3$), whereas all $34$ other isolate-free disconnected seven-vertex simple graphs satisfy $\BPZ = \kCAT = L_3$. Pythagorean rational rays on $\mathrm{Cone}(K_{4,3})$ give $\kCAT(K_4 \sqcup K_3) \ge 10490/1681 > 49/8$, making $K_4 \sqcup K_3$ the unique disconnected seven-vertex simple graph with $\kCAT > L_3$, while Berg--Nikolaev's inequality caps $(S_4 \times S_3)$-invariant and local-box $\CAT$ metrics at $\le 3397/544 < 25/4$. Finally, a closed-form five-square sum-of-squares witness on $K_4 \vee K_3$ achieves $9801/1600 > 49/8$ at constant row potential, bounding Winters's six-site tight-tripod $\ell_1$ radius by $\rho_1 \le 3/11$.
 \end{abstract}
 
 \maketitle
@@ -75,7 +75,7 @@ Let $V = \{0, 1, \dots, n - 1\}$ be a finite vertex set equipped with a symmetri
 \end{equation}
 By homogeneity on $\R_{\ge 0}^n$, the normalization $Z(D) \le 1$ holds if and only if $2 u^\top D u \le (\sum_{i=0}^{n-1} u_i)^2$ for every $u \in \R_{\ge 0}^n$, i.e., $\mathbf{1}_n\mathbf{1}_n^\top - 2D \in \COP_n$, the cone of $n \times n$ copositive matrices.
 
-Three nested geometric classes of normalized pseudometrics arise naturally in spectral-duality bounds for the asymptotic rank exponent $\Gamma_{\mathbb{F}}(W)$ of weighted graph tensors \cite{Zho26,Zho26b,WCLG26,YG26,Tom26a,Win26a,Win26b}:
+Three nested geometric classes of normalized pseudometrics govern spectral-duality upper bounds for the asymptotic rank exponent $\Gamma_{\mathbb{F}}(W)$ of weighted graph tensors \cite{Zho26,Zho26b,WCLG26,YG26,Tom26a,Rum26c,Win26a,Win26b}:
 \begin{enumerate}
   \item \textbf{Three-site tripods ($L_3$):} A \emph{tripod} pseudometric assigns each vertex $i \in V$ a block color $c(i) \in \{0, 1, 2\}$ and specifies arm lengths $\alpha_0, \alpha_1, \alpha_2 \ge 0$, setting $T_{ij} = 0$ if $c(i) = c(j)$ and $T_{ij} = \alpha_{c(i)} + \alpha_{c(j)}$ if $c(i) \ne c(j)$. Define
   \begin{equation}
@@ -109,41 +109,51 @@ Every tripod embeds isometrically into a metric star tree with at most three lea
   \label{eq:main-chain}
   L_3(W) \;\le\; \kCAT(W) \;\le\; \BPZ(W).
 \end{equation}
-Under the conditional spectral-duality upper bound of \cite[Proposition~3]{WCLG26} and rectangular matrix-multiplication lower bounds across every field $\mathbb{F}$ (cf.\ \cite[(2.6) and Lemma~1]{WCLG26}, \cite{YG26}, \cite[\S 1]{Win26b}), the asymptotic tensor rank exponent $\Gamma_{\mathbb{F}}(W)$ is sandwiched inside $L_3(W) \le \Gamma_{\mathbb{F}}(W) \le \BPZ(W)$, so proving $\BPZ(W) = L_3(W)$ pins $\Gamma_{\mathbb{F}}(W) = L_3(W)$ conditionally and collapses all three metric relaxations in \eqref{eq:main-chain} unconditionally (related to Zhou \cite[Problem~8.2]{Zho26}).
+Under the conditional spectral-duality upper bound $\Gamma_{\mathbb{F}}(W) \le \kCAT(W)$ of \cite[Proposition~3]{WCLG26} and \cite[Proposition~8.4]{Tom26a} together with rectangular matrix-multiplication lower bounds across every field $\mathbb{F}$ (cf.\ \cite[(2.6) and Lemma~1]{WCLG26}, \cite{YG26}, \cite[\S 1]{Win26b}), the asymptotic tensor rank exponent $\Gamma_{\mathbb{F}}(W)$ satisfies $L_3(W) \le \Gamma_{\mathbb{F}}(W) \le \kCAT(W) \le \BPZ(W)$, so proving $\BPZ(W) = L_3(W)$ collapses all three metric relaxations unconditionally and pins $\Gamma_{\mathbb{F}}(W) = L_3(W)$ conditionally (related to Zhou \cite[Problem~8.2]{Zho26}).
 
-Whenever $\BPZ(W) = L_3(W)$, a single normalized tripod distribution simultaneously covers the edges of $(V, W)$ at optimal Ptolemaic cost. Wang, Cao, Li, and Gao \cite[Theorem~8]{WCLG26} proved $\BPZ(W) = L_3(W)$ for every nonnegatively weighted graph on $n \le 5$ vertices (as well as weighted cycles with bipartite attachments \cite[Theorem~13 and Corollary~21]{WCLG26}). On large symmetric graphs, strict gaps $\BPZ(G) > L_3(G)$ are known---for instance on the $10$-vertex Petersen graph ($\BPZ = \kCAT = \frac{25}{2} > 12 = L_3$) and its line graph \cite{Bro26a,Bro26b}, Platonic solids \cite{Bro26c,Bro26d}, odd-cycle packings \cite{Lep26a,Lep26b,Gre26b,Bro26e}, and clique-decomposed graphs \cite{Tom26b,Bro26f}. At small vertex counts, however, in a December~29, 2026 preprint Winters \cite[Theorem~1]{Win26b} constructed simultaneous tripod covers for arbitrary disjoint unions of weighted triangles and bipartite graphs, and for any weighted four-vertex quartet paired with disjoint bipartite components. Combining those two constructions with the five-vertex theorem for $(5 + 1)$ splits, Winters proved $\BPZ(W) = L_3(W)$ for \emph{every disconnected six-vertex weighted graph}. This left open two sharp boundary thresholds:
+Whenever $\BPZ(W) = L_3(W)$, a single normalized tripod distribution simultaneously covers the edges of $(V, W)$ at optimal Ptolemaic cost. On large symmetric graphs, strict gaps $\BPZ(G) > L_3(G)$ occur on the $10$-vertex Petersen graph ($\BPZ = \kCAT = \frac{25}{2} > 12 = L_3$) and its line graph \cite{Bro26a,Bro26b}, Platonic solids \cite{Bro26c,Bro26d}, odd-cycle packings \cite{Lep26a,Lep26b,Gre26b,Bro26e}, and clique-decomposed graphs \cite{Tom26b,Bro26f}. At small vertex counts ($|V| \le 7$), a rapid sequence of recent results has mapped out nearly the entire connected and six-vertex landscape:
 \begin{itemize}
-  \item \textbf{(Q1) Connected six-vertex threshold:} Does $\BPZ(W) = L_3(W)$ continue to hold for all $112$ connected six-vertex simple graphs (and general nonnegative weights on $K_6$)?
-  \item \textbf{(Q2) Disconnected seven-vertex threshold:} Does $\BPZ(W) = L_3(W)$ hold on $K_4 \sqcup K_3$, the smallest disconnected partition $(4 + 3)$ outside Winters's quartet-plus-bipartite and triangles-plus-bipartite families \cite[Theorem~1(1)--(2)]{Win26b}?
+  \item \textbf{Weighted graphs on $|V| \le 5$ and weighted six-vertex $\CAT$ gaps:} Wang, Cao, Li, and Gao \cite[Theorem~8]{WCLG26} proved $\BPZ(W) = L_3(W)$ for every nonnegatively weighted graph on $n \le 5$ vertices, as well as weighted cycles with bipartite attachments \cite[Theorem~13 and Corollary~21]{WCLG26} and six-point Ptolemaic tables with uniform stationary mass \cite[Theorem~C.1]{WCLG26}. On the nine-edge clique-wedge $K_4 \vee K_3 = K_1 \vee (K_3 \sqcup K_2)$, \cite[\S 9.2]{WCLG26} exhibited a weighted $\ell_2$ product-of-trees $\CAT$ gap $\frac{672921}{3692} > \frac{729}{4} = L_3$, and Jiang \cite{Jiang26gap} proved $L_3(K_4 \vee K_3, w) = \frac{729}{4} \le \Gamma_{\mathbb{F}} \le \frac{3651013}{20000} < \frac{2852354}{15625} \le \kCAT \le \BPZ$ at edge weights $(22, 22, 12, 44, 44, 44, 24, 24, 24)$.
+  \item \textbf{Simple graphs on $|V| \le 6$ and star-product $\CAT$ gaps:} Tomar \cite[Theorem~8.6, Table~2, and Corollary~8.7]{Tom26a} proved $\kCAT(G) = L_3(G)$ across all $156$ simple graphs on $|V| \le 6$, established $\BPZ(G) = L_3(G)$ for $111$ of the $112$ connected six-vertex simple graphs ($103$ via linear mass-plus-triangle identities and $8$ via spatial box-subdivision trees), and showed that $K_1 \vee (K_3 \sqcup K_2) = K_4 \vee K_3$ is the \emph{unique} six-vertex simple graph with $\BPZ(G) > L_3(G)$ ($\approx 6.1262\dots > \frac{49}{8}$ via an ancillary six-point Ptolemaic table violating \eqref{eq:berg-nikolaev}, whereas $\kCAT(K_4 \vee K_3) = \frac{49}{8}$). In $T_4 \times T_3$, Tomar \cite[Theorem~8.14]{Tom26a} also proved $\kCAT(G) > L_3(G)$ on connected seven-vertex $K_1 \vee (K_4 \sqcup K_2)$, $\overline{K_2} \vee (K_3 \sqcup K_2)$, and $K_2 \vee (K_3 \sqcup K_2)$, and connected eight-vertex $K_1 \vee (K_4 \sqcup K_3)$.
+  \item \textbf{Connected seven-vertex simple graphs:} Rumiantsev \cite{Rum26,Rum26b,Rum26c} formalized in Lean~4 the classification of all $853$ connected seven-vertex simple graphs, proving $\Gamma_{\mathbb{F}}(G) = L_3(G)$ for all $853$ and partitioning them into $752$ Type~M graphs ($L_3 = \kCAT = \BPZ = \kappa_m$), $98$ Type~P graphs ($L_3 = \kCAT = \BPZ < \kappa_m$), and $3$ Type~X graphs ($L_3 < \kCAT \le \BPZ \le \kappa_m$, matching Tomar's three connected seven-vertex $\CAT$ exceptions).
+  \item \textbf{Disconnected six-vertex weighted graphs and near-uniform six-site tables:} Winters \cite[Theorem~1]{Win26b} constructed simultaneous tripod covers for arbitrary disjoint unions of weighted triangles and bipartite graphs and for any weighted quartet paired with disjoint bipartite components, thereby proving $\BPZ(W) = L_3(W)$ for \emph{every disconnected six-vertex weighted graph}. Winters also proved that any six-site Ptolemaic table satisfying $D p = c \mathbf{1}_6$ for $p \in \Delta_6$ within an unspecified absolute radius $\|p - \frac{1}{6}\mathbf{1}_6\|_1 < \rho_1$ decomposes into tight tripods \cite[Theorem~1]{Win26c}, and derived a five-site pentagonal $\CAT$ correction \cite{Win26d}.
 \end{itemize}
+
+Despite these advances, \emph{disconnected seven-vertex graphs without isolated vertices} remained completely unanalyzed. Of the $1{,}044$ simple graphs on seven vertices ($853$ connected and $191$ disconnected), $156$ disconnected graphs have the $(6 + 1)$ form $G_6 \sqcup K_1$ with at least one isolated vertex; adjoining an isolated vertex alters none of $L_3$, $\kCAT$, or $\BPZ$, so $(K_4 \vee K_3) \sqcup K_1$ trivially inherits $\BPZ > L_3 = \kCAT = \frac{49}{8}$ from six vertices while the other $155$ satisfy $\BPZ = \kCAT = L_3$. The remaining \emph{$35$ isolate-free disconnected seven-vertex simple graphs}---comprising $21$ splits of $(5 + 2)$, $12$ splits of $(4 + 3)$, and $2$ splits of $(3 + 2 + 2)$---include $K_4 \sqcup K_3$, $\mathrm{diamond} \sqcup K_3$, $\mathrm{paw} \sqcup K_3$, and $(5 + 2)$ components such as $K_5 \sqcup K_2$ that fall outside Winters's quartet-plus-bipartite and triangles-plus-bipartite theorems \cite[Theorem~1(1)--(2)]{Win26b}.
 
 \subsection{Main Results and Reader's Guide}
 \label{subsec:results}
 
-We resolve both questions in the negative with explicit, hand-checkable rational constructions, showing that Winters's theorem is vertex-count sharp in both the connected and disconnected directions: the minimum vertex count of a connected graph with $\BPZ > L_3$ is $n^* = 6$ (already achieved by an unweighted simple graph, the nine-edge clique-wedge $K_4 \vee K_3$, without requiring non-unit edge weights), and the minimum vertex count of a disconnected graph with $\BPZ > L_3$ is $n_{\mathrm{disc}}^* = 7$ (achieved by unweighted $K_4 \sqcup K_3$). Furthermore, $K_4 \sqcup K_3$ strictly separates $\kCAT$ from $L_3$ globally via a $\CAT$ Euclidean cone embedding and strictly separates $\BPZ$ from $(S_4 \times S_3)$-invariant and local-box $\CAT$ embeddings via Berg--Nikolaev's four-point inequality \eqref{eq:berg-nikolaev}.
+We resolve the isolate-free disconnected seven-vertex regime completely, completing the geometric relaxation census across all $1{,}044$ seven-vertex simple graphs, and provide zero-import Lean~4.37.1 formalizations and zero-float rational certificates for both disconnected seven-vertex and connected six-vertex obstructions:
+\begin{enumerate}
+  \item \textbf{Parametric disconnected threshold, $\mathrm{Cone}(K_{4,3})$ Pythagorean $\CAT$ separation, and Berg--Nikolaev ceiling on $K_4 \sqcup K_3$ (\S\ref{sec:disjoint-7v}):} Theorem~\ref{thm:disjoint-ptol} proves $L_3\bigl(K_4(1) \sqcup K_3(w)\bigr) = \frac{(4+3w)^2}{4(1+w)} < 4 + \frac{9}{4}w = \BPZ\bigl(K_4(1) \sqcup K_3(w)\bigr)$ for every $w > 0$ (unweighted $\frac{49}{8} < \frac{25}{4}$; maximum ratio $\frac{49}{48}$ at $w = \frac{4}{3}$), establishing $n_{\mathrm{disc}}^* = 7$ as the sharp vertex threshold for genuinely multi-component isolate-free graphs. Theorem~\ref{thm:cat0-cone} embeds $K_4 \sqcup K_3$ along Pythagorean rational rays $(65, 72, 97)$ and $(336, 377, 505)$ of the $\CAT$ Euclidean cone $\mathrm{Cone}(K_{4,3})$, proving $L_3(K_4 \sqcup K_3) = \frac{49}{8} < \frac{404}{65} < \frac{10490}{1681} \le \kCAT(K_4 \sqcup K_3)$. Theorem~\ref{thm:bn-gap} proves that the Ptolemaic maximizer $D_7^* = (\frac{2}{3}, \frac{3}{4}, \frac{1}{2})$ has a full-rank ($21/21$) linearized KKT-plus-Ptolemy Jacobian, violates Berg--Nikolaev \eqref{eq:berg-nikolaev} ($\frac{145}{144} > 1$), and obeys the quantitative $\CAT$ ceiling $\le \frac{3397}{544} = \frac{25}{4} - \frac{3}{544} < \frac{25}{4}$ across the $12$-dimensional cross-distance box $[\frac{23}{48}, \frac{25}{48}]^{12}$ and globally across all $(S_4 \times S_3)$-invariant $\CAT$ metrics.
+  \item \textbf{Complete $35$-graph isolate-free disconnected seven-vertex classification and $1{,}044$-graph synthesis (\S\ref{sec:disc7-census}):} Theorem~\ref{thm:disc7-classification} proves $\BPZ(G) = \kCAT(G) = L_3(G)$ for all $34$ isolate-free disconnected seven-vertex simple graphs other than $K_4 \sqcup K_3$ (combining $21$ single-leaf global degree-$2$ Positivstellensatz certificates, an exact $716$-leaf three-orbit diameter-pair guillotine box certificate on $K_5 \sqcup K_2$ plus subgraph monotonicity on $(K_5 - e) \sqcup K_2$, a five-line convexity proof on $\mathrm{diamond} \sqcup K_3$ from Winters's triangle-envelope integral inequality at $t = \frac{2}{3}$, $4$ vertex-splitting pullbacks to $r K_3 \sqcup s K_2$, and $6$ direct instances of \cite[Theorem~1]{Win26b} and \cite[Corollary~21]{WCLG26}). Consequently, $K_4 \sqcup K_3$ is the \emph{unique} isolate-free disconnected seven-vertex simple graph with $\BPZ(G) > L_3(G)$ and the \emph{unique} disconnected seven-vertex simple graph (across all $191$, even allowing isolated vertices) with $\kCAT(G) > L_3(G)$ (Corollary~\ref{cor:full-1044}).
+  \item \textbf{Closed-form five-square SOS witness in zero-import Lean~4 and quantitative radius bound $\rho_1 \le \frac{3}{11}$ on $K_4 \vee K_3$ (\S\ref{sec:wedge-6v}):} For Tomar's unique connected six-vertex Ptolemaic exception $K_4 \vee K_3$ \cite[Theorem~8.6]{Tom26a}, Theorem~\ref{thm:wedge-6v} gives an explicit five-integer negative-type ($\ell_2^2$) Ptolemaic witness $D^* = (\frac{33}{50}, \frac{33}{50}, \frac{33}{40}, \frac{33}{64}, \frac{33}{80})$ with a five-square rational $LDL^\top$ sum-of-squares copositivity proof in zero-import Lean~4.37.1 achieving $(\frac{99}{40})^2 = \frac{9801}{1600} > \frac{49}{8}$ and closed-form Berg--Nikolaev excess $(\frac{231}{1600})^2 = \frac{53361}{2560000} > 0$. Because $D^* p^* = \frac{1}{2}\mathbf{1}_6$ is constant across all six sites at $p^* = \frac{1}{33}(10, 5, 5, 5, 4, 4)$, Corollary~\ref{cor:winters-radius} yields the explicit upper bound $\rho_1 \le \|p^* - \frac{1}{6}\mathbf{1}_6\|_1 = \frac{3}{11}$ on Winters's six-site tight-tripod radius \cite[Theorem~1]{Win26c}.
+  \item \textbf{Subdivision-free global Degree-2 Positivstellensatz certificates (\S\ref{sec:deg2-census}):} Lemma~\ref{lem:pair-soc} and Theorem~\ref{thm:deg2-certs} certify $70/111$ non-$(K_4 \vee K_3)$ connected six-vertex equalities, $21/34$ isolate-free disconnected seven-vertex equalities, and $4$ benchmark connected seven-vertex equalities ($K_7, F_7^-, W_6, K_{3,4}$) on a single global cube $[0, 1]^m$ without spatial box subdivision.
+\end{enumerate}
 
-Sections~\ref{sec:prelim}--\ref{sec:disjoint-7v} are completely self-contained and hand-checkable; Section~\ref{sec:deg2-census} combines an analytic proof of a pair second-order copositive cut with computer-assisted exact rational Positivstellensatz certificates audited in zero-float arithmetic. Table~\ref{tab:summary} records every result and its verification tier.
+Sections~\ref{sec:prelim}, \ref{sec:disjoint-7v}, and~\ref{sec:wedge-6v} (plus the analytic cases of Section~\ref{sec:disc7-census}) are completely self-contained and hand-checkable; the Positivstellensatz dual certificates and $K_5 \sqcup K_2$ guillotine box tree in Sections~\ref{sec:disc7-census} and~\ref{sec:deg2-census} are audited in zero-float rational arithmetic. Table~\ref{tab:summary} summarizes each result and verification tier.
 
 \begin{table}[ht]
 \centering
-\caption{Summary of vertex thresholds, separations, and verification tiers.}
+\caption{Summary of disconnected seven-vertex results, $\CAT$ separations, and formal verification tiers.}
 \label{tab:summary}
 \footnotesize
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.35\textwidth} >{\raggedright\arraybackslash}p{0.30\textwidth} @{}}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.36\textwidth} >{\raggedright\arraybackslash}p{0.29\textwidth} @{}}
 \toprule
 \textbf{Graph / Regime} & \textbf{Result} & \textbf{Verification Tier} \\
 \midrule
-Connected $6$-vertex threshold: $K_4 \vee K_3$ (\S\ref{sec:wedge-6v}) & $n^* = 6$; $L_3(K_4 \vee K_3) = \frac{49}{8} < \frac{9801}{1600} \le \BPZ(K_4 \vee K_3)$ via $5$-square SOS witness $D^*$ (Theorem~\ref{thm:wedge-6v}) & Hand-checkable + Lean~4 (\textup{\texttt{WedgeK4K3.lean}}) + zero-float Python \\
-\addlinespace[2pt]
-Disconnected $7$-vertex threshold: $K_4(1) \sqcup K_3(w)$ (\S\ref{subsec:disjoint-ptol}) & $n_{\mathrm{disc}}^* = 7$; $L_3 = \frac{(4+3w)^2}{4(1+w)} < 4 + \frac{9}{4}w = \BPZ$ for all $w > 0$; unweighted $\frac{49}{8} < \frac{25}{4}$; max ratio $\frac{49}{48}$ at $w = \frac{4}{3}$ (Theorem~\ref{thm:disjoint-ptol}) & Hand-checkable + Lean~4 (\textup{\texttt{DisjointK4K3.lean}}) + zero-float Python \\
+Parametric disconnected $7$-vertex $K_4(1) \sqcup K_3(w)$ (\S\ref{subsec:disjoint-ptol}) & $n_{\mathrm{disc}}^* = 7$ (isolate-free); $L_3 = \frac{(4+3w)^2}{4(1+w)} < 4 + \frac{9}{4}w = \BPZ$ for all $w > 0$; $w=1$: $\frac{49}{8} < \frac{25}{4}$; max ratio $\frac{49}{48}$ at $w = \frac{4}{3}$ (Theorem~\ref{thm:disjoint-ptol}) & Hand-checkable + Lean~4 (\textup{\texttt{DisjointK4K3.lean}}) + zero-float Python \\
 \addlinespace[2pt]
 $\CAT$ Euclidean cone on $K_4 \sqcup K_3$ (\S\ref{subsec:cat0-cone}) & $\frac{49}{8} < \frac{404}{65} < \frac{10490}{1681} \le \kCAT(K_4 \sqcup K_3)$ via Pythagorean rays $(65,72,97)$ and $(336,377,505)$ on $\mathrm{Cone}(K_{4,3})$ (Theorem~\ref{thm:cat0-cone}) & Hand-checkable + Gromov Link + Lean~4 (\textup{\texttt{DisjointK4K3.lean}}) \\
 \addlinespace[2pt]
 Berg--Nikolaev $\CAT$ ceiling on $K_4 \sqcup K_3$ (\S\ref{subsec:bn-gap}) & $D_7^*$ violates \eqref{eq:berg-nikolaev} ($\frac{145}{144} > 1$), KKT rank $21/21$; $\kCAT^{S_4 \times S_3} \le \frac{3397}{544} < \frac{25}{4}$ and box $[\frac{23}{48},\frac{25}{48}]^{12}$ ceiling $\frac{3397}{544}$ (Theorem~\ref{thm:bn-gap}) & Hand-checkable + Lean~4 (\textup{\texttt{DisjointK4K3.lean}}) + exact $\Q$-rank cert \\
 \addlinespace[2pt]
-Connected $6$-vertex \& $7$-vertex Positivstellensatz equalities (\S\ref{sec:deg2-census}) & Pair-SOC cut validity (Lemma~\ref{lem:pair-soc}); $\BPZ(G) = L_3(G)$ certified on $70/112$ connected $6$-vertex graphs and $K_7, F_7^-, W_6, K_{3,4}$ (Theorem~\ref{thm:deg2-certs}) & Analytic cut proof + zero-float stdlib Python (\textup{\texttt{deg2\_lp\_equality\_certs.json}}) \\
+All $35$ isolate-free disconnected $7$-vertex graphs (\S\ref{sec:disc7-census}) & $34/35$ satisfy $\BPZ = \kCAT = L_3$; uniquely $K_4 \sqcup K_3$ has $\BPZ > L_3$ (and uniquely among all $191$ disconnected $7$-vertex graphs has $\kCAT > L_3$) (Theorem~\ref{thm:disc7-classification}, Corollary~\ref{cor:full-1044}) & $21$ single-leaf LP + $716$-leaf $K_5 \sqcup K_2$ box cert + analytic pullbacks / Winters Eq.~(1) \\
 \addlinespace[2pt]
-Remaining $41$ connected $6$-vertex simple graphs (\S\ref{subsec:open}) & Zero numerical primal excess ($\BPZ^{\mathrm{num}} - L_3 = 0$), leaving exact dual closure open (Open Problem~\ref{prob:41-graphs}) & Evidence-bounded numerical primal census (not claimed proved) \\
+Closed-form $K_4 \vee K_3$ witness \& Winters radius (\S\ref{sec:wedge-6v}) & $5$-square SOS negative-type witness $D^*$ achieving $\frac{9801}{1600} > \frac{49}{8}$ with $D^* p^* = \frac{1}{2}\mathbf{1}_6$, proving $\rho_1 \le \frac{3}{11}$ in \cite[Theorem~1]{Win26c} (Theorem~\ref{thm:wedge-6v}, Corollary~\ref{cor:winters-radius}) & Hand-checkable + Lean~4 (\textup{\texttt{WedgeK4K3.lean}}) + zero-float Python \\
+\addlinespace[2pt]
+Subdivision-free global Degree-2 LP certs (\S\ref{sec:deg2-census}) & Pair-SOC cut (Lemma~\ref{lem:pair-soc}); single-leaf global $\BPZ = L_3$ certificates on $70/111$ connected $6$-vertex graphs and $K_7, F_7^-, W_6, K_{3,4}$ (Theorem~\ref{thm:deg2-certs}) & Analytic cut proof + zero-float stdlib Python (\textup{\texttt{deg2\_lp\_equality\_certs.json}}) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -162,7 +172,7 @@ If $T$ is the tripod pseudometric with coloring $c$ and arm lengths $\alpha_0, \
   W : T \;=\; w_{01}(c)(\alpha_0 + \alpha_1) + w_{02}(c)(\alpha_0 + \alpha_2) + w_{12}(c)(\alpha_1 + \alpha_2).
 \end{equation}
 
-For any nonnegative triple $(x, y, z) \in \R_{\ge 0}^3$, sort its entries in nonincreasing order $a \ge b \ge c \ge 0$ and define Winters's tripod envelope \cite[\S 1]{Win26b} (cf.\ \cite[(2.6) and Lemma~1]{WCLG26}) by
+For any nonnegative triple $(x, y, z) \in \R_{\ge 0}^3$, sort its entries in nonincreasing order $a \ge b \ge c \ge 0$ and define the tripod envelope \cite[(2.6) and Lemma~1]{WCLG26}, \cite[\S 1]{Win26b} by
 \begin{equation}
   \label{eq:U-def}
   U(x, y, z) \;:=\;
@@ -199,118 +209,15 @@ Parts~(a) and~(b) hold even if some of $v_0, v_1, v_2$ coincide because $D_{ii} 
 \end{itemize}
 \end{proof}
 
-\section{The Sharp Connected Six-Vertex Threshold: \texorpdfstring{$K_4 \vee K_3$}{K4 v K3}}
-\label{sec:wedge-6v}
-
-Define the connected simple graph $K_4 \vee K_3$ on $V = \{0, 1, 2, 3, 4, 5\}$ ($6$ vertices, $9$ edges) by taking a four-clique on $\{0, 1, 2, 3\}$ and a triangle on $\{0, 4, 5\}$ identified at the single cut-vertex (hub) $0$. Its automorphism group is $S_3 \times S_2$ of order $12$, acting separately on the $K_4$-leaves $\{1, 2, 3\}$ and the $K_3$-leaves $\{4, 5\}$.
-
-\begin{figure}[ht]
-\centering
-\small
-\begin{tabular}{c}
-$\{1, 2, 3\}$ ($K_3$ clique among $K_4$-leaves) $\longleftrightarrow$ \textbf{hub $0$} $\longleftrightarrow$ $\{4, 5\}$ ($K_3$-leaf edge)
-\end{tabular}
-\caption{Block structure of the connected $6$-vertex, $9$-edge clique-wedge $K_4 \vee K_3$ (canonical graph $G_{\#083}$): hub $0$ has degree $5$, vertices $1, 2, 3$ have degree $3$, and vertices $4, 5$ have degree $2$.}
-\label{fig:wedge}
-\end{figure}
-
-Why do simultaneous tripods stall on $K_4 \vee K_3$? On $K_4 = \{0, 1, 2, 3\}$ alone, any bipartition cuts at most $4$ edges and any $(2, 1, 1)$ three-coloring has cross-weights $(2, 2, 1)$ with $U(2, 2, 1) = 4$, whereas $K_4$'s optimal four-point equilateral Ptolemaic metric $D_{ij} = \frac{2}{3}$ achieves $6 \cdot \frac{2}{3} = 4$ using \emph{four} distinct sites. On $K_3 = \{0, 4, 5\}$ alone, the $(1, 1, 1)$ three-coloring achieves $U(1, 1, 1) = \frac{9}{4}$ with arm lengths $\alpha_0 = \alpha_1 = \alpha_2 = \frac{3}{8}$ ($D_{uv} = \frac{3}{4}$). However, because $K_4$ and $K_3$ share hub~$0$, any three-coloring $c : \{0,\dots,5\} \to \{0,1,2\}$ must merge at least two vertices of $K_4$ into the same color block; placing hub~$0$ in the size-$2$ block of $K_4$ while splitting $\{4, 5\}$ across the other two colors yields cross-weights $(2, 2, 1) + (1, 1, 1) = (3, 3, 2)$ and $U(3, 3, 2) = \frac{49}{8} = 6.125$ (strictly below the uncoupled component sum $4 + \frac{9}{4} = \frac{25}{4} = 6.25$). By contrast, a genuine five-site Ptolemaic metric can keep $\{0, 1, 2, 3\}$ near an equilateral tetrahedron while placing $\{4, 5\}$ along a compatible Ptolemaic ray pair from hub~$0$.
-
-\begin{lemma}[Three-parameter $S_3 \times S_2$ Ptolemaic family on $K_4 \vee K_3$]
-\label{lem:wedge-family}
-For any positive parameters $a, b, r > 0$, define the symmetric zero-diagonal $6 \times 6$ matrix $D(a, b, r)$ by
-\begin{equation}
-  \label{eq:wedge-family}
-  D_{0i} = a,\quad D_{ij} = b,\quad D_{iu} = r,\quad D_{0u} = \frac{2ar}{b},\quad D_{45} = \frac{2r^2}{b}
-\end{equation}
-for all distinct $i, j \in \{1, 2, 3\}$ and $u \in \{4, 5\}$. Then $D(a, b, r)$ satisfies all $45$ four-point Ptolemy inequalities unconditionally, and satisfies all $60$ triangle inequalities (hence is a Ptolemaic metric) if and only if
-\begin{equation}
-  \label{eq:wedge-tri}
-  \frac{b}{2} \;\le\; r \;\le\; b, \qquad a \;\ge\; \frac{b}{2}, \qquad\text{and}\qquad a|b - 2r| \;\le\; br.
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-Check Ptolemy's inequality \eqref{eq:ptolemy} on each of the five $S_3 \times S_2$-orbits of four-element subsets $Q \subset \{0, 1, 2, 3, 4, 5\}$:
-\begin{enumerate}
-  \item $Q = \{0, 1, 2, 3\}$: the three opposite-pair products are $ab, ab, ab$, and $ab \le ab + ab$.
-  \item $Q = \{1, 2, 3, u\}$ ($u \in \{4, 5\}$): the products are $br, br, br$, and $br \le br + br$.
-  \item $Q = \{0, i, j, u\}$ ($1 \le i < j \le 3$, $u \in \{4, 5\}$): the products are $ar$, $ar$, and $b \cdot \frac{2ar}{b} = 2ar$, satisfying $2ar = ar + ar$ with exact Ptolemy equality.
-  \item $Q = \{i, j, 4, 5\}$ ($1 \le i < j \le 3$): the products are $r^2$, $r^2$, and $b \cdot \frac{2r^2}{b} = 2r^2$, again satisfying $2r^2 = r^2 + r^2$ with exact Ptolemy equality.
-  \item $Q = \{0, i, 4, 5\}$ ($i \in \{1, 2, 3\}$): the products are $\frac{2ar}{b} \cdot r = \frac{2ar^2}{b}$, $\frac{2ar}{b} \cdot r = \frac{2ar^2}{b}$, and $a \cdot \frac{2r^2}{b} = \frac{2ar^2}{b}$, satisfying $\frac{2ar^2}{b} \le \frac{4ar^2}{b}$.
-\end{enumerate}
-For the six $S_3 \times S_2$-orbits of three-element subsets: $\{1, 2, 3\}$ ($b \le 2b$) holds identically; $\{0, i, j\}$ requires $b \le 2a \iff a \ge \frac{b}{2}$ (with $a \le a + b$ automatic); $\{i, j, u\}$ requires $b \le 2r \iff r \ge \frac{b}{2}$; $\{i, 4, 5\}$ requires $\frac{2r^2}{b} \le 2r \iff r \le b$; $\{0, 4, 5\}$ requires $\frac{2r^2}{b} \le \frac{4ar}{b} \iff r \le 2a$, which is implied by $r \le b \le 2a$; and $\{0, i, u\}$ requires $\frac{2ar}{b} \le a + r \iff a(2r - b) \le br$ and $a \le \frac{2ar}{b} + r \iff a(b - 2r) \le br$ (combining into $a|b - 2r| \le br$), while $r \le a + \frac{2ar}{b} \iff br \le a(b + 2r)$ holds automatically whenever $a \ge \frac{b}{2}$ and $r \ge \frac{b}{2}$ since $a(b + 2r) \ge \frac{b}{2}(2b) = b^2 \ge br$. Thus the $60$ triangle inequalities hold if and only if \eqref{eq:wedge-tri} holds.
-\end{proof}
-
-\begin{theorem}[Sharp connected six-vertex threshold $n^* = 6$]
-\label{thm:wedge-6v}
-On the connected six-vertex, nine-edge simple graph $K_4 \vee K_3$:
-\begin{enumerate}
-  \item[\textup{(a)}] $L_3(K_4 \vee K_3) = \frac{49}{8} = 6.125$, attained at $c^* = (0, 0, 1, 2, 1, 2)$ with cross-weights $(3, 3, 2)$ and arm lengths $(\alpha_0, \alpha_1, \alpha_2) = (\frac{21}{32}, \frac{7}{32}, \frac{7}{32})$.
-  \item[\textup{(b)}] Taking $(a, b, r) = (1, 1, \frac{5}{8})$ in Lemma~\ref{lem:wedge-family} and normalizing by $Z\bigl(D(1, 1, \frac{5}{8})\bigr) = \frac{50}{33}$ yields the exact rational matrix $D^* = \frac{33}{50} D(1, 1, \frac{5}{8})$ with entries
-  \begin{equation}
-    \label{eq:D-star-6v}
-    D_{0i}^* = \frac{33}{50},\quad D_{ij}^* = \frac{33}{50},\quad D_{0u}^* = \frac{33}{40},\quad D_{45}^* = \frac{33}{64},\quad D_{iu}^* = \frac{33}{80}
-  \end{equation}
-  ($1 \le i < j \le 3$, $u \in \{4, 5\}$). For every $u = (u_0, \dots, u_5) \in \R^6$, writing $U_1 := u_1 + u_2 + u_3$ and $U_2 := u_4 + u_5$, the quadratic form $(\sum_{k=0}^5 u_k)^2 - 2 u^\top D^* u$ admits the exact five-square rational $LDL^\top$ identity
-  \begin{align}
-    \label{eq:five-square-sos}
-    \Bigl(\sum_{k=0}^5 u_k\Bigr)^2 - 2 u^\top D^* u
-    &\;=\; \Bigl(u_0 - \frac{8}{25} U_1 - \frac{13}{20} U_2\Bigr)^2
-      + \frac{11}{625}\Bigl(U_1 - \frac{15}{8} U_2\Bigr)^2 \nonumber \\
-    &\quad + \frac{33}{25}\sum_{i=1}^3 \Bigl(u_i - \frac{U_1}{3}\Bigr)^2
-      + \frac{33}{64}(u_4 - u_5)^2 \;\ge\; 0.
-  \end{align}
-  Consequently, $\mathbf{1}_6\mathbf{1}_6^\top - 2D^* \succeq 0$ (so $D^*$ is both copositive-admissible with $Z(D^*) = 1$ at $p^* = \frac{1}{33}(10, 5, 5, 5, 4, 4) \in \Delta_6$ and of negative type $\ell_2^2$), $D^*$ is an admissible Ptolemaic metric on $K_4 \vee K_3$, and
-  \begin{equation}
-    \label{eq:wedge-gap}
-    \BPZ(K_4 \vee K_3) \;\ge\; W_{K_4 \vee K_3} : D^* \;=\; \frac{9801}{1600} \;=\; \Bigl(\frac{99}{40}\Bigr)^2 \;=\; \frac{49}{8} + \frac{1}{1600} \;>\; \frac{49}{8} \;=\; L_3(K_4 \vee K_3).
-  \end{equation}
-  \item[\textup{(c)}] Combining \eqref{eq:wedge-gap} with \cite[Theorem~8]{WCLG26} ($n \le 5$), $n^* = 6$ is the sharp minimum vertex count of any weighted or unweighted graph satisfying $\BPZ(W) > L_3(W)$; combined further with Winters \cite[Theorem~1(3)]{Win26b}, every six-vertex weighted graph satisfying $\BPZ(W) > L_3(W)$ has connected positive-weight support.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-\emph{Part~(a).} Let $c : \{0, \dots, 5\} \to \{0, 1, 2\}$ be any three-coloring; by color permutation fix $c(0) = 0$. Let $(w_{01}^{(4)}, w_{02}^{(4)}, w_{12}^{(4)})$ and $(w_{01}^{(3)}, w_{02}^{(3)}, w_{12}^{(3)})$ be the crossing edge counts on $K_4 = \{0,1,2,3\}$ and $K_3 = \{0,4,5\}$, so $w_{rs}(c) = w_{rs}^{(4)} + w_{rs}^{(3)}$. On $K_3$ with $c(0) = 0$, $(w_{01}^{(3)}, w_{02}^{(3)}, w_{12}^{(3)})$ is $(1, 1, 1)$ (if $\{c(4), c(5)\} = \{1, 2\}$), $(2, 0, 0)$ or $(0, 2, 0)$ (if $c(4) = c(5) \in \{1, 2\}$), $(1, 0, 0)$ or $(0, 1, 0)$ (if one of $4, 5$ has color $0$ and the other lies in $\{1, 2\}$), or $(0, 0, 0)$. On $K_4$ with $c(0) = 0$, partitioning $\{1, 2, 3\}$ by colors $(n_0, n_1, n_2)$ with $n_0 + n_1 + n_2 = 3$ gives $(w_{01}^{(4)}, w_{02}^{(4)}, w_{12}^{(4)})$:
-\begin{itemize}
-  \item $(n_0, n_1, n_2) = (1, 1, 1)$: $(2, 2, 1)$. Adding $(1, 1, 1)$ gives $(3, 3, 2)$, where $(3+3)\cdot 2 = 12 > 9 = 3\cdot 3$ and $U(3, 3, 2) = \frac{(9 + 6 + 6)^2}{4 \cdot 3 \cdot 3 \cdot 2} = \frac{441}{72} = \frac{49}{8}$. Adding $(2, 0, 0)$ gives $(4, 2, 1)$, where $(4+2)\cdot 1 = 6 < 8 = 4\cdot 2$, so $U(4, 2, 1) = 4 + 2 = 6 < \frac{49}{8}$.
-  \item $(n_0, n_1, n_2) = (0, 2, 1)$ (or $(0, 1, 2)$): $(2, 1, 2)$. Adding $(1, 1, 1)$ gives $(3, 2, 3)$ with $U(3, 3, 2) = \frac{49}{8}$. Adding $(2, 0, 0)$ gives $(4, 1, 2)$ with $U(4, 2, 1) = 6 < \frac{49}{8}$; adding $(0, 2, 0)$ gives $(2, 3, 2)$ with $(3+2)\cdot 2 = 10 > 6$ and $U(3, 2, 2) = \frac{(6 + 6 + 4)^2}{4 \cdot 3 \cdot 2 \cdot 2} = \frac{256}{48} = \frac{16}{3} < \frac{49}{8}$.
-  \item $(n_0, n_1, n_2) = (1, 2, 0)$ (or $(2, 1, 0), (0, 3, 0)$, etc.): at least one of $w_{01}^{(4)}, w_{02}^{(4)}, w_{12}^{(4)}$ vanishes and the sum of all three is $\le 4$, giving total cross-weight profiles dominated by $(4, 0, 0) + (1, 1, 1) = (5, 1, 1)$ ($U(5, 1, 1) = \frac{121}{20} = 6.05 < 6.125$) or $(4, 0, 0) + (2, 0, 0) = (6, 0, 0)$ ($U(6, 0, 0) = 6 < 6.125$).
-\end{itemize}
-All $3^6 = 729$ colorings are also verified directly by the Lean~4 kernel (\textup{\texttt{wedge\_all\_729\_colorings\_int}} in \textup{\texttt{WedgeK4K3.lean}}). At $c^* = (0, 0, 1, 2, 1, 2)$ and $\alpha = (\frac{21}{32}, \frac{7}{32}, \frac{7}{32})$, Lemma~\ref{lem:mass-tests}(c) attains $\frac{49}{8}$.
-
-\emph{Part~(b).} For $(a, b, r) = (1, 1, \frac{5}{8})$, the conditions of Lemma~\ref{lem:wedge-family} hold immediately: $\frac{1}{2} \le \frac{5}{8} \le 1$, $a = 1 \ge \frac{1}{2}$, and $1 \cdot |1 - \frac{5}{4}| = \frac{1}{4} \le \frac{5}{8}$. Hence $D^*$ satisfies all $60$ triangle inequalities and all $45$ four-point Ptolemy inequalities. Expanding both sides of \eqref{eq:five-square-sos} verifies polynomial equality identically:
-\begin{itemize}
-  \item Using $\sum_{i=1}^3(u_i - \frac{U_1}{3})^2 = \sum_{i=1}^3 u_i^2 - \frac{1}{3}U_1^2$, the right-hand side combines $\frac{33}{25}\sum_{i=1}^3 u_i^2$ with $(\frac{64}{625} + \frac{11}{625} - \frac{11}{25}) U_1^2 = -\frac{8}{25} U_1^2$, yielding coefficient $1$ on each $u_i^2$ ($i \in \{0, 1, 2, 3\}$) and $-\frac{16}{25} = 2 - 4(\frac{33}{50})$ on each $u_i u_j$ ($1 \le i < j \le 3$).
-  \item Using $(u_4 - u_5)^2 = 2(u_4^2 + u_5^2) - U_2^2$, the right-hand side combines $\frac{33}{32}(u_4^2 + u_5^2)$ with $(\frac{169}{400} + \frac{99}{1600} - \frac{825}{1600}) U_2^2 = -\frac{1}{32} U_2^2$, yielding coefficient $1$ on $u_4^2, u_5^2$ and $-\frac{1}{16} = 2 - 4(\frac{33}{64})$ on $u_4 u_5$.
-  \item On cross-block products, $u_0 U_1$ has coefficient $-\frac{16}{25} = 2 - 4(\frac{33}{50})$, $u_0 U_2$ has coefficient $-\frac{13}{10} = 2 - 4(\frac{33}{40})$, and $U_1 U_2$ has coefficient $2(\frac{8}{25})(\frac{13}{20}) - 2(\frac{11}{625})(\frac{15}{8}) = \frac{208 - 33}{500} = \frac{7}{20} = 2 - 4(\frac{33}{80})$.
-\end{itemize}
-Every square in \eqref{eq:five-square-sos} vanishes simultaneously at $p^* = \frac{1}{33}(10, 5, 5, 5, 4, 4) \in \Delta_6$ ($U_1 = \frac{15}{33}$, $U_2 = \frac{8}{33}$, $U_1 - \frac{15}{8}U_2 = 0$, and $p_0^* = \frac{8}{25}\cdot\frac{15}{33} + \frac{13}{20}\cdot\frac{8}{33} = \frac{24 + 26}{165} = \frac{10}{33}$), proving $Z(D^*) = 1$. Since $\mathbf{1}_6\mathbf{1}_6^\top - 2D^* \succeq 0$ on $\R^6$, restricting to $u \in \mathbf{1}_6^\perp$ gives $-2 u^\top D^* u \ge 0$, so $D^*$ is also a negative-type ($\ell_2^2$) metric. Finally, summing $D^*$ over the nine edges of $K_4 \vee K_3$ ($3$ hub-$K_4$ edges, $3$ leaf-$K_4$ edges, $2$ hub-$K_3$ edges, and $1$ leaf-$K_3$ edge) gives
-\[
-  \begin{aligned}
-    W_{K_4 \vee K_3} : D^*
-    &\;=\; 3 \cdot \frac{33}{50} + 3 \cdot \frac{33}{50} + 2 \cdot \frac{33}{40} + 1 \cdot \frac{33}{64}
-      \;=\; \frac{99}{25} + \frac{33}{20} + \frac{33}{64} \\
-    &\;=\; \frac{6336 + 2640 + 825}{1600} \;=\; \frac{9801}{1600} \;>\; \frac{9800}{1600} \;=\; \frac{49}{8}.
-  \end{aligned}
-\]
-Part~(c) follows immediately.
-\end{proof}
-
-\begin{remark}[Continuous optimum of the $S_3 \times S_2$ family and weighted $K_6$ stability]
-\label{rem:wedge-opt}
-Optimizing Lemma~\ref{lem:wedge-family} over all admissible $(a/b, r/b)$ attains its interior maximum near $(a/b, r/b) \approx (0.9949569681, 0.6230957093)$ with $\BPZ(K_4 \vee K_3) \ge 6.1262739047$ ($\approx 6.1262739048$); an exact rational interior witness achieving $W_{K_4 \vee K_3} : D > 6.12627287$ (with strictly positive minimum triangle slack $> 0.163$ and minimum Ptolemy slack $> 4.2 \times 10^{-9}$) is verified in \textup{\texttt{separation\_witnesses\_6v\_7v.json}}. Alternating bilinear ascent over arbitrary nonnegative edge weights $W \ge 0$ on $K_6$ initialized from $(W_{K_4 \vee K_3}, D^*)$ converges back to the unweighted $\{0, 1\}$-support of $K_4 \vee K_3$ (ratio $\BPZ / L_3 \approx 1.0002078748$).
-\end{remark}
-
-\section{The Sharp Disconnected Seven-Vertex Threshold and \texorpdfstring{$\mathrm{CAT}(0)$}{CAT(0)} Separations on \texorpdfstring{$K_4 \sqcup K_3$}{K4 u K3}}
+\section{The Disconnected Seven-Vertex Threshold and \texorpdfstring{$\mathrm{CAT}(0)$}{CAT(0)} Separations on \texorpdfstring{$K_4 \sqcup K_3$}{K4 u K3}}
 \label{sec:disjoint-7v}
 
-Let $V = \{0, 1, 2, 3, 4, 5, 6\}$ and consider the disconnected seven-vertex graph $K_4 \sqcup K_3$ with components $K_4 = \{0, 1, 2, 3\}$ ($6$ edges) and $K_3 = \{4, 5, 6\}$ ($3$ edges), together with its one-parameter weighted family $K_4(1) \sqcup K_3(w)$ assigning weight $1$ to each edge of $K_4$ and weight $w > 0$ to each edge of $K_3$. Unlike $K_4 \vee K_3$, the two cliques share \emph{no} vertex, yet any simultaneous tripod cover must still share the same three arm lengths $(\alpha_0, \alpha_1, \alpha_2)$ across both components: $K_4$ reaches its maximum $4$ only on balanced $(2, 2)$ two-point cuts ($\alpha_0 = 1, \alpha_1 = \alpha_2 = 0$, diameter $1$), whereas $K_3$ reaches $\frac{9}{4}w$ only on the equilateral $(1, 1, 1)$ three-tip star ($\alpha_0 = \alpha_1 = \alpha_2 = \frac{3}{8}$, side length $\frac{3}{4}$).
+Let $V = \{0, 1, 2, 3, 4, 5, 6\}$ and consider the isolate-free disconnected seven-vertex graph $K_4 \sqcup K_3$ with components $K_4 = \{0, 1, 2, 3\}$ ($6$ edges) and $K_3 = \{4, 5, 6\}$ ($3$ edges), together with its one-parameter weighted family $K_4(1) \sqcup K_3(w)$ assigning weight $1$ to each edge of $K_4$ and weight $w > 0$ to each edge of $K_3$. Even though the two cliques share \emph{no} vertex, any simultaneous tripod cover must share the same three arm lengths $(\alpha_0, \alpha_1, \alpha_2)$ across both components: $K_4$ reaches its maximum $4$ on balanced $(2, 2)$ two-point cuts ($\alpha_0 = 1, \alpha_1 = \alpha_2 = 0$, diameter $1$), whereas $K_3(w)$ reaches $\frac{9}{4}w$ only on the equilateral $(1, 1, 1)$ three-tip star ($\alpha_0 = \alpha_1 = \alpha_2 = \frac{3}{8}$, side length $\frac{3}{4}$).
 
 \subsection{Exact Ptolemaic and Tripod Constants on \texorpdfstring{$K_4(1) \sqcup K_3(w)$}{K4(1) u K3(w)}}
 \label{subsec:disjoint-ptol}
 
-\begin{theorem}[Sharp disconnected seven-vertex threshold $n_{\mathrm{disc}}^* = 7$]
+\begin{theorem}[Sharp isolate-free disconnected seven-vertex threshold $n_{\mathrm{disc}}^* = 7$]
 \label{thm:disjoint-ptol}
 For every $w > 0$, the weighted disconnected seven-vertex graph $K_4(1) \sqcup K_3(w)$ satisfies
 \begin{equation}
@@ -327,9 +234,9 @@ with exact additive gap $\BPZ - L_3 = \frac{w}{4(1 + w)} > 0$ and multiplicative
 uniquely maximized at $w = \frac{4}{3}$ (equivalently on integer-weighted $K_4(3) \sqcup K_3(4)$, where $\BPZ = 21 > \frac{144}{7} = L_3$). In particular, at $w = 1$ (unweighted $K_4 \sqcup K_3$),
 \begin{equation}
   \label{eq:unweighted-k4k3}
-  L_3(K_4 \sqcup K_3) \;=\; \frac{49}{8} \;=\; 6.125 \;<\; \frac{25}{4} \;=\; 6.25 \;=\; \BPZ(K_4 \sqcup K_3),
+  L_3(K_4 \sqcup K_3) \;=\; \frac{49}{8} \;=\; 6.125 \;<\; \frac{25}{4} \;=\; 6.25 \;=\; \BPZ(K_4 \sqcup K_3).
 \end{equation}
-establishing $n_{\mathrm{disc}}^* = 7$ as the sharp minimum vertex count of a disconnected weighted or unweighted graph with $\BPZ > L_3$.
+Combined with Winters \cite[Theorem~1(3)]{Win26b}, $n_{\mathrm{disc}}^* = 7$ is the sharp minimum vertex count of any disconnected weighted or unweighted graph without isolated vertices satisfying $\BPZ(W) > L_3(W)$.
 \end{theorem}
 
 \begin{proof}
@@ -369,7 +276,7 @@ Subtracting gives $(4 + \frac{9}{4}w) - \frac{(4+3w)^2}{4(1+w)} = \frac{(16 + 25
 \subsection{Global \texorpdfstring{$\mathrm{CAT}(0)$}{CAT(0)} Separation Above \texorpdfstring{$L_3$}{L3} on the Euclidean Cone \texorpdfstring{$\mathrm{Cone}(K_{4,3})$}{Cone(K\_\{4,3\})}}
 \label{subsec:cat0-cone}
 
-Does the strict gap $\BPZ(K_4 \sqcup K_3) > L_3(K_4 \sqcup K_3)$ survive if we restrict from general Ptolemaic pseudometrics to genuine geodesic $\CAT$ spaces? We show that it does, using an explicit two-dimensional piecewise-Euclidean cone over the complete bipartite graph $K_{4,3}$ whose ray distances can be chosen \emph{purely rational} via Pythagorean triples.
+Unlike six-vertex $K_4 \vee K_3$---where Tomar \cite[Theorem~8.6]{Tom26a} proved that imposing geodesic $\CAT$ geometry collapses $\kCAT(K_4 \vee K_3) = \frac{49}{8} = L_3(K_4 \vee K_3)$ (even if an isolated seventh vertex is adjoined to form $(K_4 \vee K_3) \sqcup K_1$)---we show that on $K_4 \sqcup K_3$ the strict gap above $L_3$ \emph{survives} inside genuine geodesic $\CAT$ spaces, via a two-dimensional Euclidean cone over $K_{4,3}$ whose ray distances can be chosen purely rational via Pythagorean triples. (Compare also the product of metric stars $T_4 \times T_3$ used by Tomar \cite[Theorem~8.14]{Tom26a} on connected seven- and eight-vertex joins, whose link at the origin is the spherical join $K_{4,3}$ of edge length $\frac{\pi}{2}$.)
 
 Endow the complete bipartite graph $\Gamma = K_{4,3}$ on $\{u_0, u_1, u_2, u_3\} \sqcup \{v_4, v_5, v_6\}$ with edge length $\frac{\pi}{2}$ on every bipartite edge $\{u_i, v_a\}$ ($0 \le i \le 3$, $4 \le a \le 6$). Because $K_{4,3}$ is bipartite, its combinatorial girth is $4$, so every simple closed geodesic in $\Gamma$ traverses at least $4$ edges and has length $\ge 4 \cdot \frac{\pi}{2} = 2\pi$ (meaning $\Gamma$ is $\mathrm{CAT}(1)$). By Berestovskii's and Gromov's Link Theorem for Euclidean cones \cite[Theorems~II.3.14, II.5.4, and Lemma~II.5.5]{BH99}, the Euclidean cone $X = \mathrm{Cone}(\Gamma) = (\Gamma \times \R_{\ge 0}) / (\Gamma \times \{0\})$ with cone metric
 \[
@@ -413,7 +320,7 @@ Choosing any Pythagorean triple $(r_4, r_3, h) \in \Z_{>0}^3$ with $r_4^2 + r_3^
 \end{theorem}
 
 \begin{proof}
-Because $(x_0, \dots, x_3, y_4, y_5, y_6)$ sits isometrically inside the geodesic $\CAT$ space $\mathrm{Cone}(K_{4,3})$, normalizing by any constant $Z \ge Z(D_{\mathrm{raw}})$ yields a valid normalized $\CAT$ metric (and in particular satisfies all four-point Ptolemy and Berg--Nikolaev inequalities, both verified directly over $\Q$ in \textup{\texttt{DisjointK4K3.lean}}). For part~(a), expanding $2 u^\top D_{\mathrm{cone}}^{(1)} u$ using $\sum_{0 \le i \ne j \le 3} u_i u_j = \frac{3}{4}A^2 - \sum_{i=0}^3(u_i - \frac{A}{4})^2$ and $\sum_{4 \le a \ne b \le 6} u_a u_b = \frac{2}{3}B^2 - \sum_{a=4}^6(u_a - \frac{B}{3})^2$ gives
+Because $(x_0, \dots, x_3, y_4, y_5, y_6)$ sits isometrically inside the geodesic $\CAT$ space $\mathrm{Cone}(K_{4,3})$, normalizing by any constant $Z \ge Z(D_{\mathrm{raw}})$ yields a valid normalized $\CAT$ metric (satisfying all four-point Ptolemy and Berg--Nikolaev inequalities, both verified directly over $\Q$ in \textup{\texttt{DisjointK4K3.lean}}). For part~(a), expanding $2 u^\top D_{\mathrm{cone}}^{(1)} u$ using $\sum_{0 \le i \ne j \le 3} u_i u_j = \frac{3}{4}A^2 - \sum_{i=0}^3(u_i - \frac{A}{4})^2$ and $\sum_{4 \le a \ne b \le 6} u_a u_b = \frac{2}{3}B^2 - \sum_{a=4}^6(u_a - \frac{B}{3})^2$ gives
 \[
   2 u^\top D_{\mathrm{cone}}^{(1)} u
   \;=\; A^2 + \frac{192}{195} B^2 + \frac{388}{195} A B
@@ -437,7 +344,7 @@ Parametrizing $(r_4, r_3) = (\cos\theta, \sin\theta)$ on $\theta \in (0, \frac{\
 \subsection{Berg--Nikolaev \texorpdfstring{$\mathrm{CAT}(0)$}{CAT(0)} Violation at \texorpdfstring{$D_7^*$}{D7*} and Quantitative Upper Gap Below \texorpdfstring{$25/4$}{25/4}}
 \label{subsec:bn-gap}
 
-Whereas the Ptolemaic optimum $D_7^* = (\frac{2}{3}, \frac{3}{4}, \frac{1}{2})$ satisfies four-point Ptolemy with equality on every $(2, 2)$-quadruple, we now show that $D_7^*$ violates Berg--Nikolaev's four-point $\CAT$ inequality \eqref{eq:berg-nikolaev} and establish a quantitative rational ceiling $\frac{3397}{544} = \frac{25}{4} - \frac{3}{544} < \frac{25}{4}$ across all Berg--Nikolaev pseudometrics in the $12$-dimensional cross-distance box $[\frac{23}{48}, \frac{25}{48}]^{12}$ as well as globally across all $(S_4 \times S_3)$-invariant Berg--Nikolaev (hence $(S_4 \times S_3)$-invariant $\CAT$) pseudometrics.
+Whereas the Ptolemaic optimum $D_7^* = (\frac{2}{3}, \frac{3}{4}, \frac{1}{2})$ satisfies four-point Ptolemy with equality on every $(2, 2)$-quadruple, we show that $D_7^*$ violates Berg--Nikolaev's four-point $\CAT$ inequality \eqref{eq:berg-nikolaev} and establish a quantitative rational ceiling $\frac{3397}{544} = \frac{25}{4} - \frac{3}{544} < \frac{25}{4}$ across all Berg--Nikolaev pseudometrics in the $12$-dimensional cross-distance box $[\frac{23}{48}, \frac{25}{48}]^{12}$ as well as globally across all $(S_4 \times S_3)$-invariant Berg--Nikolaev (hence $(S_4 \times S_3)$-invariant $\CAT$) pseudometrics.
 
 \begin{theorem}[Berg--Nikolaev violation, linearized KKT full rank, and quantitative $\CAT$ gap]
 \label{thm:bn-gap}
@@ -497,17 +404,194 @@ i.e., $4 S_4 + 9 S_3 - 6 S_\times \le 8 + \frac{81}{8} - \frac{575}{32} = \frac{
 Since the $\CAT$ cone witnesses $D_{\mathrm{cone}}^{(1)}, D_{\mathrm{cone}}^{(2)}$ of Theorem~\ref{thm:cat0-cone} are $(S_4 \times S_3)$-invariant, \eqref{eq:sym-three-way} follows. (All three cases are formalized in \textup{\texttt{disjointK4K3\_berg\_nikolaev\_box\_and\_sym\_gap}} of \textup{\texttt{DisjointK4K3.lean}}.)
 \end{proof}
 
-\section{Connected Six-Vertex Census, Degree-2 Positivstellensatz Certificates, and Open Problems}
+\section{Complete Classification of All 35 Isolate-Free Disconnected Seven-Vertex Simple Graphs}
+\label{sec:disc7-census}
+
+Is $K_4 \sqcup K_3$ the \emph{only} isolate-free disconnected seven-vertex simple graph with $\BPZ(G) > L_3(G)$, or do other $(4 + 3)$ and $(5 + 2)$ multi-component graphs such as $\mathrm{diamond} \sqcup K_3$, $\mathrm{paw} \sqcup K_3$, or $K_5 \sqcup K_2$ also separate $\BPZ$ from $L_3$? Any disconnected seven-vertex simple graph without isolated vertices has connected component sizes partitioning $7$ into parts $\ge 2$, namely $(5 + 2)$, $(4 + 3)$, or $(3 + 2 + 2)$. Since the numbers of connected simple graphs on $2, 3, 4, 5$ vertices are $1, 2, 6, 21$ (OEIS \textup{\texttt{A001349}}), there are exactly
+\[
+  21 \cdot 1 \;+\; 6 \cdot 2 \;+\; 2 \cdot 1 \;=\; 21 + 12 + 2 \;=\; 35
+\]
+non-isomorphic isolate-free disconnected seven-vertex simple graphs. We prove unconditionally that all $34$ graphs other than $K_4 \sqcup K_3$ satisfy $\BPZ(G) = \kCAT(G) = L_3(G)$.
+
+\begin{lemma}[Exact Ptolemaic equality on $\mathrm{diamond} \sqcup K_3$]
+\label{lem:diamond-k3}
+On the eight-edge $(4 + 3)$ disconnected simple graph $\mathrm{diamond} \sqcup K_3$ (where $\mathrm{diamond} = K_4 - e$),
+\[
+  \BPZ(\mathrm{diamond} \sqcup K_3) \;=\; \kCAT(\mathrm{diamond} \sqcup K_3) \;=\; L_3(\mathrm{diamond} \sqcup K_3) \;=\; \frac{49}{8}.
+\]
+\end{lemma}
+
+\begin{proof}
+Label $\mathrm{diamond} = \{0, 1, 2, 3\}$ with shared spine edge $\{0, 1\}$ and outer edges $\{0, 2\}$, $\{1, 2\}$, $\{0, 3\}$, $\{1, 3\}$, and label $K_3 = \{4, 5, 6\}$. Coloring $(0, 1, 2, 3, 4, 5, 6) \mapsto (1, 2, 0, 0, 0, 1, 2)$ yields crossing edge counts $(3, 3, 2)$ and $L_3 \ge U(3, 3, 2) = \frac{49}{8}$ (exact equality across all $3^7$ colorings is verified in \textup{\texttt{verify\_\allowbreak tripod\_\allowbreak thresholds.py}}). Conversely, let $D$ be any Ptolemaic pseudometric on $\{0, \dots, 6\}$ with $Z(D) \le 1$, and define Winters's convex, nondecreasing triangle-envelope function \cite[\S 2, Eq.~(1)]{Win26b}
+\[
+  f(s) \;:=\; \max_{x, b, c \in V}\bigl\{\, D_{xb} + D_{xc} + s D_{bc} \,\bigr\} \qquad (s \in [0, 1]),
+\]
+which satisfies $4(1 - t) f(1) + 2 \int_0^t f(s)\,ds \le (3 - t)^2 Z(D) \le (3 - t)^2$ for every $t \in [0, 1]$ \cite[Eq.~(1)]{Win26b}. Decomposing $\mathrm{diamond}$ into its two spine-sharing triangles with half-weight on the spine gives
+\[
+  W_{\mathrm{diamond} \sqcup K_3} : D
+  \;=\; \Bigl(D_{02} + D_{12} + \frac{1}{2} D_{01}\Bigr)
+    + \Bigl(D_{03} + D_{13} + \frac{1}{2} D_{01}\Bigr)
+    + \bigl(D_{45} + D_{46} + D_{56}\bigr)
+  \;\le\; 2 f\Bigl(\frac{1}{2}\Bigr) + f(1).
+\]
+Because $f$ is a pointwise maximum of affine functions on $[0, 1]$, $f$ is convex: by Jensen's inequality on $[0, \frac{2}{3}]$ (midpoint $\frac{1}{3}$, length $\frac{2}{3}$), $f(\frac{1}{3}) \le \frac{3}{2} \int_0^{2/3} f(s)\,ds$, and evaluating convexity at $\frac{1}{2} = \frac{3}{4} \cdot \frac{1}{3} + \frac{1}{4} \cdot 1$ gives $f(\frac{1}{2}) \le \frac{3}{4} f(\frac{1}{3}) + \frac{1}{4} f(1) \le \frac{9}{8} \int_0^{2/3} f(s)\,ds + \frac{1}{4} f(1)$. Multiplying by $2$, adding $f(1)$, and applying Winters's inequality at $t = \frac{2}{3}$ yields
+\[
+  \begin{aligned}
+    W_{\mathrm{diamond} \sqcup K_3} : D
+    &\;\le\; \frac{3}{2} f(1) + \frac{9}{4} \int_0^{2/3} f(s)\,ds
+      \;=\; \frac{9}{8}\Bigl[4\Bigl(1 - \frac{2}{3}\Bigr) f(1) + 2 \int_0^{2/3} f(s)\,ds\Bigr] \\
+    &\;\le\; \frac{9}{8}\Bigl(3 - \frac{2}{3}\Bigr)^2
+      \;=\; \frac{49}{8}. \qedhere
+  \end{aligned}
+\]
+\end{proof}
+
+\begin{theorem}[Complete classification of isolate-free disconnected seven-vertex simple graphs]
+\label{thm:disc7-classification}
+Among the $35$ non-isomorphic disconnected seven-vertex simple graphs without isolated vertices ($21$ of component split $5 + 2$, $12$ of split $4 + 3$, and $2$ of split $3 + 2 + 2$):
+\begin{enumerate}
+  \item[\textup{(a)}] Exactly $34$ satisfy $L_3(G) = \kCAT(G) = \BPZ(G)$ unconditionally:
+  \begin{itemize}
+    \item $21$ graphs ($15$ of type $5 + 2$, $5$ of type $4 + 3$, and $P_3 \sqcup 2K_2$ of type $3 + 2 + 2$) via single-leaf global degree-$2$ Positivstellensatz certificates in \textup{\texttt{deg2\_\allowbreak lp\_\allowbreak equality\_\allowbreak certs.json}} (Section~\ref{sec:deg2-census}; $17$ of these $21$ also satisfy additive component decoupling $L_3(G_1 \sqcup G_2) = L_3(G_1) + L_3(G_2)$ via \cite[Theorem~8]{WCLG26}, while $4$ are strictly subadditive);
+    \item $2$ graphs, $K_5 \sqcup K_2$ ($11$ edges) and $(K_5 - e) \sqcup K_2$ ($10$ edges), both with $L_3 = \frac{36}{5}$, via a $716$-leaf three-orbit diameter-pair guillotine box-subdivision Positivstellensatz certificate (\textup{\texttt{k5\_\allowbreak disjoint\_\allowbreak k2\_\allowbreak box\_\allowbreak cert.json}}) proving $\BPZ(K_5 \sqcup K_2) \le \frac{36}{5}$ together with subgraph monotonicity $\BPZ((K_5 - e) \sqcup K_2) \le \BPZ(K_5 \sqcup K_2) \le \frac{36}{5}$;
+    \item $1$ graph, $\mathrm{diamond} \sqcup K_3$ ($L_3 = \frac{49}{8}$), by Lemma~\ref{lem:diamond-k3};
+    \item $4$ graphs---$\mathrm{cricket} \sqcup K_2$ ($L_3 = \frac{81}{16}$), $\mathrm{bull} \sqcup K_2$ ($L_3 = \frac{81}{16}$), $(K_3 \vee K_3) \sqcup K_2$ ($L_3 = \frac{16}{3}$), and $\mathrm{paw} \sqcup K_3$ ($L_3 = \frac{16}{3}$)---via exact edge-disjoint vertex-splitting pullback $\pi : V(r K_3 \sqcup s K_2) \twoheadrightarrow V(G)$: for every Ptolemaic metric $D$ on $V(G)$, $Z(\pi^* D) = Z(D) \le 1$ and $W_G : D = W_{r K_3 \sqcup s K_2} : (\pi^* D) \le \BPZ(r K_3 \sqcup s K_2) = U(r + s, r, r)$ by \cite[Theorem~1(1)]{Win26b}, matching $L_3(G) = U(r + s, r, r)$ ($(r, s) = (1, 3)$ for $\frac{81}{16}$ and $(2, 1)$ for $\frac{16}{3}$; cf.\ \cite[\S 5, Proposition]{Win26b});
+    \item $6$ graphs directly covered by existing multi-component theorems: $C_5 \sqcup K_2$ ($L_3 = \frac{81}{16}$) by \cite[Corollary~21]{WCLG26}; $P_4 \sqcup K_3$ ($\frac{81}{16}$), $K_{1,3} \sqcup K_3$ ($\frac{81}{16}$), $C_4 \sqcup K_3$ ($\frac{121}{20}$), and $K_3 \sqcup 2K_2$ ($\frac{49}{12}$) by \cite[Theorem~1(1)]{Win26b}; and $\mathrm{paw} \sqcup P_3$ ($\frac{81}{16}$) by \cite[Theorem~1(2)]{Win26b}.
+  \end{itemize}
+  \item[\textup{(b)}] Uniquely $K_4 \sqcup K_3$ ($1$ of $35$) satisfies $\BPZ(G) > L_3(G)$ (with $L_3(K_4 \sqcup K_3) = \frac{49}{8} < \frac{10490}{1681} \le \kCAT(K_4 \sqcup K_3)$ and $\BPZ(K_4 \sqcup K_3) = \frac{25}{4}$ by Theorems~\ref{thm:disjoint-ptol}--\ref{thm:cat0-cone}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Pairwise non-isomorphism, isolate-freeness, and completeness of the $21 + 12 + 2 = 35$ partition are audited in pure-stdlib Python by \textup{\texttt{verify\_\allowbreak tripod\_\allowbreak thresholds.py}}, alongside every single-leaf Positivstellensatz certificate ($21$ graphs) and every structural decomposition in items~3--5 above. For $K_5 \sqcup K_2$, positive homogeneity reduces $\sum_{e \in E(K_5 \sqcup K_2)} D_e \le \frac{36}{5} Z(D)$ on nonzero Ptolemaic pseudometrics to normalizing a maximum-distance pair $D_{e^*} = 1$ (so $D_{uv} \in [0, 1]$ for all $21$ pairs and $Z(D) \in [1, 2]$), following Tomar's diameter-pair frame method \cite[\S 8.4 and Lemma~8.11]{Tom26a}. Under $\mathrm{Aut}(K_5 \sqcup K_2) = S_5 \times S_2$, unordered vertex pairs fall into three orbits represented by $e^* \in \bigl\{\{5, 6\},\, \{0, 1\},\, \{0, 5\}\bigr\}$, with stabilizer symmetry chains $D_{05} \le \dots \le D_{45}$ on $\{5, 6\}$, $D_{02} \le D_{03} \le D_{04}$ and $D_{05} \le D_{06}$ on $\{0, 1\}$, and $D_{15} \le \dots \le D_{45}$ on $\{0, 5\}$. Across the three binary guillotine split trees ($76 + 466 + 174 = 716$ leaves partitioning $[0, 1]^{10}$ on the $10$ frame coordinates incident to $e^*$), \textup{\texttt{verify\_\allowbreak tripod\_\allowbreak thresholds.py}} independently propagates exact rational triangle and symmetry-chain enclosures, rebuilds every triangle, Ptolemy, McCormick, difference-Ptolemy \cite[Lemma~8.11]{Tom26a}, and mass row from its descriptor over $\Q$, and verifies weak-duality nonpositivity $\sum_{e \in E} D_e - \frac{36}{5} Z(D) \le 0$ on every leaf.
+\end{proof}
+
+\begin{corollary}[Synthesis across all $1{,}044$ seven-vertex simple graphs]
+\label{cor:full-1044}
+Combining Theorem~\ref{thm:disc7-classification} ($35$ isolate-free disconnected graphs) with Tomar \cite[Theorem~8.6]{Tom26a} and Winters \cite[Theorem~1(3)]{Win26b} ($156$ disconnected graphs $G_6 \sqcup K_1$ with an isolated vertex) and Rumiantsev \cite[Theorems~1 and~3]{Rum26c} ($853$ connected graphs):
+\begin{enumerate}
+  \item[\textup{(a)}] Across all $191$ disconnected seven-vertex simple graphs (even with isolated vertices allowed), $K_4 \sqcup K_3$ is the \emph{unique} graph satisfying $\kCAT(G) > L_3(G)$, and $K_4 \sqcup K_3$ and $(K_4 \vee K_3) \sqcup K_1$ are the only two graphs satisfying $\BPZ(G) > L_3(G)$.
+  \item[\textup{(b)}] Across all $1{,}044$ seven-vertex simple graphs, exactly $1{,}039$ satisfy $L_3(G) = \kCAT(G) = \BPZ(G)$ ($850$ connected, $155$ with isolates, $34$ isolate-free disconnected), exactly $1$ satisfies $L_3(G) = \kCAT(G) < \BPZ(G)$ (namely $(K_4 \vee K_3) \sqcup K_1$), and exactly $4$ satisfy $L_3(G) < \kCAT(G) \le \BPZ(G)$ (connected $K_1 \vee (K_4 \sqcup K_2)$, $\overline{K_2} \vee (K_3 \sqcup K_2)$, $K_2 \vee (K_3 \sqcup K_2)$, and disconnected $K_4 \sqcup K_3$).
+\end{enumerate}
+\end{corollary}
+
+\section{Closed-Form Five-Square SOS Witness and Six-Site Radius Bound on \texorpdfstring{$K_4 \vee K_3$}{K4 v K3}}
+\label{sec:wedge-6v}
+
+We now turn to the nine-edge connected six-vertex clique-wedge $K_4 \vee K_3 = K_1 \vee (K_3 \sqcup K_2)$ on $V = \{0, 1, 2, 3, 4, 5\}$, formed by identifying a four-clique $\{0, 1, 2, 3\}$ and a triangle $\{0, 4, 5\}$ at hub~$0$ (automorphism group $S_3 \times S_2$ on $\{1, 2, 3\} \times \{4, 5\}$). Weighted $\CAT$ gaps on $K_4 \vee K_3$ were discovered by Wang, Cao, Li, and Gao \cite[\S 9.2]{WCLG26} and Jiang \cite{Jiang26gap}, and Tomar \cite[Theorem~8.6]{Tom26a} proved that unweighted $K_4 \vee K_3$ satisfies $\kCAT(K_4 \vee K_3) = L_3(K_4 \vee K_3) = \frac{49}{8}$ while uniquely among all $156$ simple graphs on $|V| \le 6$ achieving $\BPZ(K_4 \vee K_3) > \frac{49}{8}$ via an ancillary six-point Ptolemaic table. Below we construct an explicit three-parameter $(S_3 \times S_2)$-invariant Ptolemaic family on $K_4 \vee K_3$ yielding a five-integer closed-form negative-type ($\ell_2^2$) witness $D^*$ with a five-square rational $LDL^\top$ sum-of-squares proof formalized in zero-import Lean~4.37.1, and deduce an immediate $\frac{3}{11}$ upper bound on Winters's six-site tight-tripod radius \cite[Theorem~1]{Win26c}.
+
+\begin{figure}[ht]
+\centering
+\small
+\begin{tabular}{c}
+$\{1, 2, 3\}$ ($K_3$ clique among $K_4$-leaves) $\longleftrightarrow$ \textbf{hub $0$} $\longleftrightarrow$ $\{4, 5\}$ ($K_3$-leaf edge)
+\end{tabular}
+\caption{Block structure of the connected $6$-vertex, $9$-edge clique-wedge $K_4 \vee K_3 = K_1 \vee (K_3 \sqcup K_2)$ (canonical graph $G_{\#083}$): hub $0$ has degree $5$, vertices $1, 2, 3$ have degree $3$, and vertices $4, 5$ have degree $2$.}
+\label{fig:wedge}
+\end{figure}
+
+\begin{lemma}[Three-parameter $S_3 \times S_2$ Ptolemaic family on $K_4 \vee K_3$]
+\label{lem:wedge-family}
+For any positive parameters $a, b, r > 0$, define the symmetric zero-diagonal $6 \times 6$ matrix $D(a, b, r)$ by
+\begin{equation}
+  \label{eq:wedge-family}
+  D_{0i} = a,\quad D_{ij} = b,\quad D_{iu} = r,\quad D_{0u} = \frac{2ar}{b},\quad D_{45} = \frac{2r^2}{b}
+\end{equation}
+for all distinct $i, j \in \{1, 2, 3\}$ and $u \in \{4, 5\}$. Then $D(a, b, r)$ satisfies all $45$ four-point Ptolemy inequalities unconditionally, and satisfies all $60$ triangle inequalities (hence is a Ptolemaic metric) if and only if
+\begin{equation}
+  \label{eq:wedge-tri}
+  \frac{b}{2} \;\le\; r \;\le\; b, \qquad a \;\ge\; \frac{b}{2}, \qquad\text{and}\qquad a|b - 2r| \;\le\; br.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Check Ptolemy's inequality \eqref{eq:ptolemy} on each of the five $S_3 \times S_2$-orbits of four-element subsets $Q \subset \{0, 1, 2, 3, 4, 5\}$:
+\begin{enumerate}
+  \item $Q = \{0, 1, 2, 3\}$: the three opposite-pair products are $ab, ab, ab$, and $ab \le ab + ab$.
+  \item $Q = \{1, 2, 3, u\}$ ($u \in \{4, 5\}$): the products are $br, br, br$, and $br \le br + br$.
+  \item $Q = \{0, i, j, u\}$ ($1 \le i < j \le 3$, $u \in \{4, 5\}$): the products are $ar$, $ar$, and $b \cdot \frac{2ar}{b} = 2ar$, satisfying $2ar = ar + ar$ with exact Ptolemy equality.
+  \item $Q = \{i, j, 4, 5\}$ ($1 \le i < j \le 3$): the products are $r^2$, $r^2$, and $b \cdot \frac{2r^2}{b} = 2r^2$, again satisfying $2r^2 = r^2 + r^2$ with exact Ptolemy equality.
+  \item $Q = \{0, i, 4, 5\}$ ($i \in \{1, 2, 3\}$): the products are $\frac{2ar}{b} \cdot r = \frac{2ar^2}{b}$, $\frac{2ar}{b} \cdot r = \frac{2ar^2}{b}$, and $a \cdot \frac{2r^2}{b} = \frac{2ar^2}{b}$, satisfying $\frac{2ar^2}{b} \le \frac{4ar^2}{b}$.
+\end{enumerate}
+For the six $S_3 \times S_2$-orbits of three-element subsets: $\{1, 2, 3\}$ ($b \le 2b$) holds identically; $\{0, i, j\}$ requires $b \le 2a \iff a \ge \frac{b}{2}$ (with $a \le a + b$ automatic); $\{i, j, u\}$ requires $b \le 2r \iff r \ge \frac{b}{2}$; $\{i, 4, 5\}$ requires $\frac{2r^2}{b} \le 2r \iff r \le b$; $\{0, 4, 5\}$ requires $\frac{2r^2}{b} \le \frac{4ar}{b} \iff r \le 2a$, which is implied by $r \le b \le 2a$; and $\{0, i, u\}$ requires $\frac{2ar}{b} \le a + r \iff a(2r - b) \le br$ and $a \le \frac{2ar}{b} + r \iff a(b - 2r) \le br$ (combining into $a|b - 2r| \le br$), while $r \le a + \frac{2ar}{b} \iff br \le a(b + 2r)$ holds automatically whenever $a \ge \frac{b}{2}$ and $r \ge \frac{b}{2}$ since $a(b + 2r) \ge \frac{b}{2}(2b) = b^2 \ge br$. Thus the $60$ triangle inequalities hold if and only if \eqref{eq:wedge-tri} holds.
+\end{proof}
+
+\begin{theorem}[Closed-form five-square SOS Ptolemaic witness on $K_4 \vee K_3$]
+\label{thm:wedge-6v}
+On the connected six-vertex, nine-edge simple graph $K_4 \vee K_3$:
+\begin{enumerate}
+  \item[\textup{(a)}] $L_3(K_4 \vee K_3) = \frac{49}{8} = 6.125$, attained at $c^* = (0, 0, 1, 2, 1, 2)$ with cross-weights $(3, 3, 2)$ and arm lengths $(\alpha_0, \alpha_1, \alpha_2) = (\frac{21}{32}, \frac{7}{32}, \frac{7}{32})$.
+  \item[\textup{(b)}] Taking $(a, b, r) = (1, 1, \frac{5}{8})$ in Lemma~\ref{lem:wedge-family} and normalizing by $Z\bigl(D(1, 1, \frac{5}{8})\bigr) = \frac{50}{33}$ yields the exact rational matrix $D^* = \frac{33}{50} D(1, 1, \frac{5}{8})$ with entries
+  \begin{equation}
+    \label{eq:D-star-6v}
+    D_{0i}^* = \frac{33}{50},\quad D_{ij}^* = \frac{33}{50},\quad D_{0u}^* = \frac{33}{40},\quad D_{45}^* = \frac{33}{64},\quad D_{iu}^* = \frac{33}{80}
+  \end{equation}
+  ($1 \le i < j \le 3$, $u \in \{4, 5\}$). For every $u = (u_0, \dots, u_5) \in \R^6$, writing $U_1 := u_1 + u_2 + u_3$ and $U_2 := u_4 + u_5$, the quadratic form $(\sum_{k=0}^5 u_k)^2 - 2 u^\top D^* u$ admits the exact five-square rational $LDL^\top$ identity
+  \begin{align}
+    \label{eq:five-square-sos}
+    \Bigl(\sum_{k=0}^5 u_k\Bigr)^2 - 2 u^\top D^* u
+    &\;=\; \Bigl(u_0 - \frac{8}{25} U_1 - \frac{13}{20} U_2\Bigr)^2
+      + \frac{11}{625}\Bigl(U_1 - \frac{15}{8} U_2\Bigr)^2 \nonumber \\
+    &\quad + \frac{33}{25}\sum_{i=1}^3 \Bigl(u_i - \frac{U_1}{3}\Bigr)^2
+      + \frac{33}{64}(u_4 - u_5)^2 \;\ge\; 0.
+  \end{align}
+  Consequently, $\mathbf{1}_6\mathbf{1}_6^\top - 2D^* \succeq 0$ (so $D^*$ is both copositive-admissible with $Z(D^*) = 1$ at $p^* = \frac{1}{33}(10, 5, 5, 5, 4, 4) \in \Delta_6$ and of negative type $\ell_2^2$, in accordance with Ercan's six-point theorem; cf.\ \cite[\S 8.2]{WCLG26}), $D^*$ is an admissible Ptolemaic metric on $K_4 \vee K_3$ achieving
+  \begin{equation}
+    \label{eq:wedge-gap}
+    \BPZ(K_4 \vee K_3) \;\ge\; W_{K_4 \vee K_3} : D^* \;=\; \frac{9801}{1600} \;=\; \Bigl(\frac{99}{40}\Bigr)^2 \;=\; \frac{49}{8} + \frac{1}{1600} \;>\; \frac{49}{8} \;=\; L_3(K_4 \vee K_3),
+  \end{equation}
+  and on every four-cycle $(i, 4, j, 5)$ ($1 \le i < j \le 3$), $D^*$ violates Berg--Nikolaev's $\CAT$ inequality \eqref{eq:berg-nikolaev} by the exact rational square
+  \begin{equation}
+    \label{eq:wedge-bn-excess}
+    (D_{ij}^*)^2 + (D_{45}^*)^2 - 4(D_{i4}^*)^2
+    \;=\; \Bigl(\frac{33}{50}\Bigr)^2 + \Bigl(\frac{33}{64}\Bigr)^2 - 4\Bigl(\frac{33}{80}\Bigr)^2
+    \;=\; \frac{53361}{2560000} \;=\; \Bigl(\frac{231}{1600}\Bigr)^2 \;>\; 0.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part~(a).} Fix $c(0) = 0$ by color permutation and write $w_{rs}(c) = w_{rs}^{(4)} + w_{rs}^{(3)}$ across $K_4 = \{0,1,2,3\}$ and $K_3 = \{0,4,5\}$. On $K_3$ with $c(0) = 0$, $(w_{01}^{(3)}, w_{02}^{(3)}, w_{12}^{(3)})$ is $(1, 1, 1)$, $(2, 0, 0)$, $(0, 2, 0)$, $(1, 0, 0)$, $(0, 1, 0)$, or $(0, 0, 0)$. Partitioning $\{1, 2, 3\}$ by color counts $(n_0, n_1, n_2)$:
+\begin{itemize}
+  \item $(n_0, n_1, n_2) = (1, 1, 1)$ gives $(2, 2, 1)$ on $K_4$: adding $(1, 1, 1)$ gives $(3, 3, 2)$ with $U(3, 3, 2) = \frac{21^2}{72} = \frac{49}{8}$, whereas adding $(2, 0, 0)$ gives $U(4, 2, 1) = 6 < \frac{49}{8}$.
+  \item $(n_0, n_1, n_2) = (0, 2, 1)$ (or $(0, 1, 2)$) gives $(2, 1, 2)$: adding $(1, 1, 1)$ gives $U(3, 2, 3) = \frac{49}{8}$, adding $(2, 0, 0)$ gives $U(4, 1, 2) = 6$, and adding $(0, 2, 0)$ gives $U(2, 3, 2) = \frac{16}{3} < \frac{49}{8}$.
+  \item Remaining partitions have at least one zero cross-weight on $K_4$ and sum $\le 4$, so their totals are dominated by $(5, 1, 1)$ ($U = \frac{121}{20} < \frac{49}{8}$) or $(6, 0, 0)$ ($U = 6 < \frac{49}{8}$).
+\end{itemize}
+All $3^6 = 729$ colorings are also verified by the Lean~4 kernel (\textup{\texttt{wedge\_all\_729\_colorings\_int}} in \textup{\texttt{WedgeK4K3.lean}}), and Lemma~\ref{lem:mass-tests}(c) attains $\frac{49}{8}$ at $c^* = (0, 0, 1, 2, 1, 2)$, $\alpha = (\frac{21}{32}, \frac{7}{32}, \frac{7}{32})$.
+
+\emph{Part~(b).} At $(a, b, r) = (1, 1, \frac{5}{8})$, \eqref{eq:wedge-tri} holds ($\frac{1}{2} \le \frac{5}{8} \le 1$, $1 \ge \frac{1}{2}$, $|1 - \frac{5}{4}| = \frac{1}{4} \le \frac{5}{8}$), so $D^*$ is a Ptolemaic metric. Expanding \eqref{eq:five-square-sos} via $\sum_{i=1}^3(u_i - \frac{U_1}{3})^2 = \sum_{i=1}^3 u_i^2 - \frac{1}{3}U_1^2$ and $(u_4 - u_5)^2 = 2(u_4^2 + u_5^2) - U_2^2$ combines $\frac{33}{25}\sum_{i=1}^3 u_i^2$ with $(\frac{64}{625} + \frac{11}{625} - \frac{11}{25}) U_1^2 = -\frac{8}{25} U_1^2$ (giving $1$ on $u_0^2,\dots,u_3^2$ and $-\frac{16}{25} = 2 - 4(\frac{33}{50})$ on $u_i u_j$), combines $\frac{33}{32}(u_4^2 + u_5^2)$ with $(\frac{169}{400} + \frac{99}{1600} - \frac{825}{1600}) U_2^2 = -\frac{1}{32} U_2^2$ (giving $1$ on $u_4^2, u_5^2$ and $-\frac{1}{16} = 2 - 4(\frac{33}{64})$ on $u_4 u_5$), and yields cross coefficients $-\frac{16}{25}$ on $u_0 U_1$, $-\frac{13}{10} = 2 - 4(\frac{33}{40})$ on $u_0 U_2$, and $\frac{208 - 33}{500} = \frac{7}{20} = 2 - 4(\frac{33}{80})$ on $U_1 U_2$. Every square vanishes at $p^* = \frac{1}{33}(10, 5, 5, 5, 4, 4) \in \Delta_6$, proving $Z(D^*) = 1$. Summing $D^*$ over the nine edges of $K_4 \vee K_3$ gives $6 \cdot \frac{33}{50} + 2 \cdot \frac{33}{40} + \frac{33}{64} = \frac{6336 + 2640 + 825}{1600} = \frac{9801}{1600} > \frac{49}{8}$, and \eqref{eq:wedge-bn-excess} evaluates $1089(\frac{1}{2500} + \frac{1}{4096} - \frac{1}{1600}) = 1089 \cdot \frac{49}{2560000} = \frac{53361}{2560000}$ (formalized in \textup{\texttt{wedgeWitnessD\_violates\_berg\_nikolaev}}).
+\end{proof}
+
+\begin{corollary}[Explicit $\frac{3}{11}$ upper bound on Winters's six-site tight-tripod radius]
+\label{cor:winters-radius}
+Let $\rho_1 > 0$ denote the supremum of radii $\rho$ such that every six-site Ptolemaic table $D$ satisfying $D p = c \mathbf{1}_6$ for some $c > 0$ and $p \in \Delta_6$ with $\|p - \frac{1}{6}\mathbf{1}_6\|_1 < \rho$ admits a tight tripod decomposition ($H(D) = Z(D) = 2c$, in the sense of Winters \cite[Theorem~1]{Win26c}). Then
+\begin{equation}
+  \label{eq:winters-radius-bound}
+  \rho_1 \;\le\; \frac{3}{11} \;\approx\; 0.272727
+  \qquad\text{(and in $\ell_\infty$ norm, }\rho_\infty \;\le\; \frac{3}{22}\text{).}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+At $p^* = \frac{1}{33}(10, 5, 5, 5, 4, 4) \in \Delta_6$, every square in \eqref{eq:five-square-sos} vanishes globally on $\R^6$, so first-order stationarity of $(\sum_{k=0}^5 u_k)^2 - 2 u^\top D^* u \ge 0$ at $u = p^*$ gives $D^* p^* = \frac{1}{2}\mathbf{1}_6$ directly (explicitly: $3 \cdot \frac{33}{50}\cdot\frac{5}{33} + 2 \cdot \frac{33}{40}\cdot\frac{4}{33} = \frac{1}{2}$ at hub~$0$; $\frac{33}{50}\cdot\frac{10}{33} + 2\cdot\frac{33}{50}\cdot\frac{5}{33} + 2\cdot\frac{33}{80}\cdot\frac{4}{33} = \frac{1}{2}$ on $\{1,2,3\}$; and $\frac{33}{40}\cdot\frac{10}{33} + 3\cdot\frac{33}{80}\cdot\frac{5}{33} + \frac{33}{64}\cdot\frac{4}{33} = \frac{1}{2}$ on $\{4,5\}$). Yet any tripod cover $\sum_\nu T_\nu \ge D^*$ satisfies $\sum_\nu Z(T_\nu) \ge \sum_\nu \frac{W_{K_4 \vee K_3} : T_\nu}{L_3(K_4 \vee K_3)} \ge \frac{9801/1600}{49/8} = \frac{9801}{9800} > 1 = Z(D^*)$, so $H(D^*) > Z(D^*)$. Computing $p^* - \frac{1}{6}\mathbf{1}_6 = \frac{1}{66}(9, -1, -1, -1, -3, -3)$ gives $\|p^* - \frac{1}{6}\mathbf{1}_6\|_1 = \frac{18}{66} = \frac{3}{11}$ and $\|p^* - \frac{1}{6}\mathbf{1}_6\|_\infty = \frac{9}{66} = \frac{3}{22}$ (formalized in \textup{\texttt{wedgeWitnessD\_constant\_potential\_and\_l1\_radius}} of \textup{\texttt{WedgeK4K3.lean}}).
+\end{proof}
+
+\begin{remark}[Continuous optimum of the $S_3 \times S_2$ family on $K_4 \vee K_3$]
+\label{rem:wedge-opt}
+Optimizing Lemma~\ref{lem:wedge-family} over all admissible $(a/b, r/b)$ attains its interior maximum near $(a/b, r/b) \approx (0.9949569681, 0.6230957093)$ with $\BPZ(K_4 \vee K_3) \ge 6.1262739047$ ($\approx 6.1262739048$, matching Tomar's ancillary value $6.1262\dots$ \cite[\S 8.2]{Tom26a}); an exact rational interior witness achieving $W_{K_4 \vee K_3} : D > 6.12627287$ (minimum triangle slack $> 0.163$, minimum Ptolemy slack $> 4.2 \times 10^{-9}$) is verified in \textup{\texttt{separation\_witnesses\_6v\_7v.json}}.
+\end{remark}
+
+\section{Subdivision-Free Global Degree-2 Positivstellensatz Certificates and Open Problem}
 \label{sec:deg2-census}
 
-Is $K_4 \vee K_3$ an isolated anomaly among the $112$ connected six-vertex simple graphs (OEIS \textup{\texttt{A001349(6)}}), or do many connected six-vertex topologies separate $\BPZ$ from $L_3$? To answer this systematically while maintaining a strict boundary between exact proofs and numerical searches, we introduce a degree-$2$ reformulation-linearization (RLT) and copositive linear-programming relaxation of $\BPZ(W)$ whose dual multipliers yield standalone rational Positivstellensatz upper bounds.
+Whereas spatial box-subdivision trees partition $[0, 1]^m$ into multiple leaves around a normalized diameter pair (as in \cite[\S 8.4]{Tom26a} and our $716$-leaf $K_5 \sqcup K_2$ tree in Theorem~\ref{thm:disc7-classification}), a natural algebraic question is how many small-graph equalities $\BPZ(G) = L_3(G)$ admit a \emph{single-leaf global degree-$2$ Positivstellensatz certificate} directly over the unpartitioned hypercube $[0, 1]^m$.
 
-Let $m = \binom{n}{2}$ be the number of unordered vertex pairs $e = \{i, j\}$ ($0 \le i < j < n$). For any admissible Ptolemaic pseudometric $D$ on $V$, Lemma~\ref{lem:mass-tests}(a) ensures $d_e := D_{ij} \in [0, 1]$ for all $e$, so the lifted vector $(d_e)_{0 \le e < m}$ and its degree-$2$ monomials $X_{e,f} := d_e d_f \in [0, 1]$ ($0 \le e \le f < m$) satisfy:
+Let $m = \binom{n}{2}$ be the number of unordered vertex pairs $e = \{i, j\}$ ($0 \le i < j < n$). For any admissible Ptolemaic pseudometric $D$ on $V$, Lemma~\ref{lem:mass-tests}(a) ensures $d_e := D_{ij} \in [0, 1]$ for all $e$, so $(d_e)_{0 \le e < m}$ and its degree-$2$ monomials $X_{e,f} := d_e d_f \in [0, 1]$ ($0 \le e \le f < m$) satisfy on $[0, 1]^{m + m(m+1)/2}$:
 \begin{enumerate}
-  \item \textbf{Box RLT products:} $X_{e,f} - d_e \le 0$, $X_{e,f} - d_f \le 0$, and $(1 - d_e)(1 - d_f) \ge 0 \iff d_e + d_f - X_{e,f} \le 1$ (with $2d_e - X_{e,e} \le 1$ and $d_e - X_{e,e} \le 1$ when $e = f$).
+  \item \textbf{Global box RLT products:} $X_{e,f} - d_e \le 0$, $X_{e,f} - d_f \le 0$, and $(1 - d_e)(1 - d_f) \ge 0 \iff d_e + d_f - X_{e,f} \le 1$ (with $2d_e - X_{e,e} \le 1$ and $d_e - X_{e,e} \le 1$ when $e = f$).
   \item \textbf{Exact four-point Ptolemy:} $X_{\{a,c\},\{b,e\}} - X_{\{a,b\},\{c,e\}} - X_{\{a,e\},\{b,c\}} \le 0$ and its two cyclic permutations on every $4$-subset $\{a, b, c, e\} \subseteq V$.
   \item \textbf{Triangle and degree-$2$ triangle-RLT products:} $\Delta_{ij;k}(d) := d_{\{i,j\}} - d_{\{i,k\}} - d_{\{k,j\}} \le 0$, $d_f \Delta_{ij;k}(d) \le 0$, and $(1 - d_f)\Delta_{ij;k}(d) \le 0$ for all $0 \le f < m$.
-  \item \textbf{Rational simplex copositive cuts and products:} For any rational vector $p \in \Q_{\ge 0}^n$ with $\sum_{i=0}^{n-1} p_i = 1$, $\ell_p(d) := \sum_{\{i,j\}} (4 p_i p_j) d_{\{i,j\}} \le 1$, together with $d_f(\ell_p(d) - 1) \le 0$, $(1 - d_f)(\ell_p(d) - 1) \le 0$, and $(1 - \ell_p(d))(1 - \ell_q(d)) \ge 0$ for $p, q \in \Delta_n \cap \Q^n$.
+  \item \textbf{Rational simplex copositive cuts and products:} For any rational vector $p \in \Delta_n \cap \Q^n$, $\ell_p(d) := \sum_{\{i,j\}} (4 p_i p_j) d_{\{i,j\}} \le 1$, together with $d_f(\ell_p(d) - 1) \le 0$, $(1 - d_f)(\ell_p(d) - 1) \le 0$, and $(1 - \ell_p(d))(1 - \ell_q(d)) \ge 0$ for $p, q \in \Delta_n \cap \Q^n$.
   \item \textbf{Pair second-order copositive cuts (\textup{\texttt{soc}}):} Established unconditionally in Lemma~\ref{lem:pair-soc}.
 \end{enumerate}
 
@@ -530,23 +614,19 @@ Write $A := 1 - D_{uv} \ge 0$ and $B := 1 - D_{xy} \ge 0$ (by Lemma~\ref{lem:mas
 \end{itemize}
 \end{proof}
 
-If $A y \le b$ denotes any finite system of exact rational inequalities drawn from families~(1)--(5) in the lifted variable vector $y = (d, X) \in [0, 1]^{m + m(m+1)/2}$ and $c \in \Q_{\ge 0}^{m + m(m+1)/2}$ is the objective vector ($c_e = W_e$ for $0 \le e < m$ and $c_j = 0$ for $j \ge m$), then for \emph{every} nonnegative rational multiplier vector $\lambda \in \Q_{\ge 0}^N$, weak duality on $[0, 1]^{m + m(m+1)/2}$ yields the unconditional rational upper bound
+If $A y \le b$ denotes any finite system of exact rational inequalities drawn from families~(1)--(5) in the lifted variable vector $y = (d, X) \in [0, 1]^{m + m(m+1)/2}$ and $c \in \Q_{\ge 0}^{m + m(m+1)/2}$ is the objective vector ($c_e = W_e$ for $0 \le e < m$ and $c_j = 0$ for $j \ge m$), then for \emph{every} nonnegative rational multiplier vector $\lambda \in \Q_{\ge 0}^N$, weak duality on $[0, 1]^{m + m(m+1)/2}$ yields the unconditional single-leaf rational upper bound
 \begin{equation}
   \label{eq:exact-dual-ub}
   \BPZ(W) \;\le\; \max_{\substack{0 \le y \le 1 \\ A y \le b}} c^\top y
   \;\le\; \lambda^\top b + \sum_{j=0}^{m + m(m+1)/2 - 1} \max\bigl(0,\, c_j - (A^\top \lambda)_j\bigr).
 \end{equation}
 
-\begin{theorem}[Exact Positivstellensatz equality certificates on $6$-vertex and $7$-vertex graphs]
+\begin{theorem}[Subdivision-free global Degree-2 Positivstellensatz certificates]
 \label{thm:deg2-certs}
 Via exact rational dual multiplier vectors $\lambda \in \Q_{>0}^N$ evaluated through \eqref{eq:exact-dual-ub} in \textup{\texttt{deg2\_\allowbreak lp\_\allowbreak equality\_\allowbreak certs.json}} and verified in zero-float arithmetic by \textup{\texttt{verify\_\allowbreak tripod\_\allowbreak thresholds.py}}:
 \begin{enumerate}
-  \item[\textup{(a)}] Canonical $S_6$-orbit enumeration confirms that there are $156$ non-isomorphic six-vertex simple graphs ($112$ connected and $44$ disconnected). On $70$ of the $112$ connected six-vertex simple graphs, \eqref{eq:exact-dual-ub} equals $L_3(G)$ identically over $\Q$, proving unconditionally that
-  \[
-    L_3(G) \;=\; \kCAT(G) \;=\; \BPZ(G)
-  \]
-  on each of those $70$ graphs (including $K_6$, the octahedron $K_{2,2,2}$, the triangular prism $K_3 \square K_2$, $K_{3,3}$, and $C_6$).
-  \item[\textup{(b)}] On the four seven-vertex simple graphs $K_7$ ($21$ edges), the punctured-Fano line complement $F_7^- := K_7 \setminus K_3$ ($18$ edges, the edge-disjoint union of six of the seven lines of $\mathrm{PG}(2,2)$), the wheel $W_6 = K_1 + C_6$ ($12$ edges), and the complete bipartite graph $K_{3,4}$ ($12$ edges), \eqref{eq:exact-dual-ub} equals $L_3(G)$ identically over $\Q$, proving unconditionally that
+  \item[\textup{(a)}] On $70$ of the $111$ non-$(K_4 \vee K_3)$ connected six-vertex simple graphs (including $K_6$, the octahedron $K_{2,2,2}$, the triangular prism $K_3 \square K_2$, $K_{3,3}$, and $C_6$), and on $21$ of the $34$ non-$(K_4 \sqcup K_3)$ isolate-free disconnected seven-vertex simple graphs, \eqref{eq:exact-dual-ub} equals $L_3(G)$ identically over $\Q$ on a single leaf without box subdivision. (All remaining $41$ connected six-vertex graphs satisfy $\BPZ(G) = L_3(G)$ via Tomar's linear-identity and box-subdivision certificates \cite[Theorem~8.6]{Tom26a}, and all remaining $13$ non-$(K_4 \sqcup K_3)$ isolate-free disconnected seven-vertex graphs satisfy $\BPZ(G) = L_3(G)$ by Theorem~\ref{thm:disc7-classification}.)
+  \item[\textup{(b)}] On the four benchmark connected seven-vertex simple graphs $K_7$ ($21$ edges), the punctured-Fano line complement $F_7^- := K_7 \setminus K_3$ ($18$ edges), the wheel $W_6 = K_1 + C_6$ ($12$ edges), and $K_{3,4}$ ($12$ edges) (all of which also lie in Rumiantsev's $850$ Type~M/P connected seven-vertex classes \cite{Rum26c}), \eqref{eq:exact-dual-ub} certifies on a single leaf that
   \begin{equation}
     \label{eq:named-7v-eq}
     \begin{aligned}
@@ -560,18 +640,8 @@ Via exact rational dual multiplier vectors $\lambda \in \Q_{>0}^N$ evaluated thr
 \end{theorem}
 
 \begin{proof}
-Every active inequality in each certificate of \textup{\texttt{deg2\_\allowbreak lp\_\allowbreak equality\_\allowbreak certs.json}} belongs to families~(1)--(5) above, whose validity on all admissible Ptolemaic metrics holds by \eqref{eq:ptolemy}, Lemma~\ref{lem:mass-tests}(a), and Lemma~\ref{lem:pair-soc}. The pure-stdlib verifier \textup{\texttt{verify\_\allowbreak tripod\_\allowbreak thresholds.py}} checks that every simplex vector $p$ in \textup{\texttt{p\_table}} satisfies $p_i \ge 0$ and $\sum_i p_i = 1$, reconstructs $(A_r, b_r)$ algebraically from the row descriptor over \textup{\texttt{fractions.\allowbreak Fraction}}, verifies $\lambda_r > 0$, evaluates the right-hand side of \eqref{eq:exact-dual-ub} in exact rational arithmetic, and checks equality with $L_3(G)$ computed exhaustively across all $3^{n-1}$ three-colorings. (Note geometrically why $\BPZ(F_7^-) = \BPZ(K_7) = \frac{49}{4}$: by monotonicity $\BPZ(F_7^-) \le \BPZ(K_7) = \frac{49}{4}$, while coloring the deleted triangle $K_3 = \{4, 5, 6\}$ monochromatically in the size-$3$ block of a $(3, 2, 2)$ partition loses zero crossing edges relative to $K_7$, retaining cross-weights $(6, 6, 4)$ and $L_3(F_7^-) = U(6, 6, 4) = \frac{49}{4}$.)
+Every active inequality in each certificate of \textup{\texttt{deg2\_\allowbreak lp\_\allowbreak equality\_\allowbreak certs.json}} belongs to families~(1)--(5), whose validity holds by \eqref{eq:ptolemy}, Lemma~\ref{lem:mass-tests}(a), and Lemma~\ref{lem:pair-soc}. The pure-stdlib verifier checks $p \in \Delta_n \cap \Q^n$ for every entry of \textup{\texttt{p\_table}}, reconstructs $(A_r, b_r)$ algebraically over \textup{\texttt{fractions.\allowbreak Fraction}}, verifies $\lambda_r > 0$, evaluates \eqref{eq:exact-dual-ub}, and confirms equality with $L_3(G)$ across all $3^{n-1}$ three-colorings. Notice why global single-leaf degree-$2$ RLT stalls at $\frac{29}{4} = 7.25 > \frac{36}{5} = L_3(K_5 \sqcup K_2)$ without box subdivision: setting $d_{ij} = \frac{5}{8}$ on $K_5$, $d_{56} = 1$, and $d_{i5} = d_{i6} = \frac{1}{2}$ forces $X_{\{i,j\},\{5,6\}} = \frac{5}{8}$ via $d_{ij} + d_{56} - X \le 1$, while McCormick on $[0, 1]^2$ allows the pseudo-moment $X_{\{i,5\},\{j,6\}} = \min(\frac{1}{2}, \frac{1}{2}) = \frac{1}{2} > \frac{1}{4}$ to satisfy $X_{\{i,j\},\{5,6\}} \le X_{\{i,5\},\{j,6\}} + X_{\{i,6\},\{j,5\}}$, which bisecting the cross-distances in Theorem~\ref{thm:disc7-classification} eliminates immediately.
 \end{proof}
-
-\subsection{Numerical Primal Census and Open Problems}
-\label{subsec:open}
-
-Together with Theorem~\ref{thm:wedge-6v} ($G_{\#083} = K_4 \vee K_3$, where $\BPZ > L_3$) and Theorem~\ref{thm:deg2-certs}(a) ($70$ connected six-vertex graphs certified to satisfy $\BPZ = L_3$), $41$ connected six-vertex simple graphs remain where our fixed degree-$2$ LP pool leaves a positive upper-bound gap above $L_3(G)$ (for example, $G_{\#002}$ with $L_3 = \frac{81}{16} = 5.0625$ and degree-$2$ LP value $\approx 5.1948$, or the five-spoke wheel $W_5 = K_1 + C_5$ ($G_{\#099}$) with $L_3 = \frac{169}{24}$). Across $512$-start GPU projected-ascent sweeps and $24$-start cutting-plane SLSQP optimizations on all $41$ remaining graphs (and across multi-start adversarial weight optimizations on $K_{2,2,2}$, $W_5$, the triangular prism, and $K_6$), no connected six-vertex simple graph other than $K_4 \vee K_3$ exhibited any positive primal excess above $L_3(G)$ ($\BPZ^{\mathrm{num}}(G) - L_3(G) = 0$ to $< 10^{-11}$). Because primal searches do not constitute upper-bound proofs, we record the exact status of these $41$ graphs and the unrestricted seven-point $\CAT$ ceiling on $K_4 \sqcup K_3$ as open problems.
-
-\begin{problem}[Exact closure of the remaining $41$ connected six-vertex simple graphs]
-\label{prob:41-graphs}
-Is $K_4 \vee K_3$ ($G_{\#083}$) the \emph{unique} connected six-vertex simple graph satisfying $\BPZ(G) > L_3(G)$? Closing the remaining $41$ graphs recorded in \textup{\texttt{deg2\_\allowbreak lp\_\allowbreak equality\_\allowbreak certs.json}} requires either degree-$3$ RLT/Ptolemy Positivstellensatz certificates or Voronoi-partitioned strip decompositions around each graph's optimal tripod orbit (analogous to \cite{Bro26f}).
-\end{problem}
 
 \begin{problem}[Unrestricted non-symmetric $\CAT$ constant of $K_4 \sqcup K_3$]
 \label{prob:cat0-global}
@@ -584,21 +654,21 @@ Theorems~\ref{thm:cat0-cone} and~\ref{thm:bn-gap} prove $\frac{10490}{1681} \le 
 All verification code, uncompressed zero-float rational certificate files, and Lean~4 proof sources are self-contained and archived at \url{https://github.com/Aargau/ptolemaic-tripod-thresholds}:
 
 \begin{enumerate}
-  \item \textbf{Pure-stdlib zero-float Python verifier} (\textup{\texttt{verifiers/}}, shipped as \textup{\texttt{anc/}} in the preprint archive, with every file $< 210$\,KiB uncompressed and zero nested archives)\textbf{:} \textup{\texttt{verify\_\allowbreak tripod\_\allowbreak thresholds.py}} uses exclusively the Python~3.10+ standard library (\textup{\texttt{fractions.\allowbreak Fraction}}), inspects its own abstract syntax tree via \textup{\texttt{ast.parse}} at startup to forbid any binary floating-point literal or reference, and traps non-exact numeric tokens inside JSON certificates via a custom JSON loader hook. Running
+  \item \textbf{Pure-stdlib zero-float Python verifier} (\textup{\texttt{verifiers/}}, shipped as \textup{\texttt{anc/}} in the preprint archive, with every file $< 1.1$\,MiB uncompressed and zero nested archives)\textbf{:} \textup{\texttt{verify\_\allowbreak tripod\_\allowbreak thresholds.py}} uses exclusively the Python~3.10+ standard library (\textup{\texttt{fractions.\allowbreak Fraction}}), inspects its own abstract syntax tree via \textup{\texttt{ast.parse}} at startup to forbid any binary floating-point literal or reference, and traps non-exact numeric tokens inside JSON certificates via a custom JSON loader hook. Running
 \begin{verbatim}
 python -I -B verifiers/verify_tripod_thresholds.py --selftest
 \end{verbatim}
-  verifies all triangle, four-point Ptolemy, four-point Berg--Nikolaev, exact KKT face-capacity $Z(D) = 1$, and $3^{n-1}$-coloring $L_3(W)$ claims for $K_4 \vee K_3$, $K_4 \sqcup K_3$, $K_4(3) \sqcup K_3(4)$, and $\mathrm{Cone}(K_{4,3})$, verifies full rank $21/21$ of the $32 \times 21$ KKT Jacobian at $D_7^*$, performs canonical $S_6$ enumeration of all $156$ six-vertex simple graphs and $S_6$-isomorphism verification of $G_{\#083} \cong K_4 \vee K_3$, checks all $70$ six-vertex and $4$ seven-vertex exact rational Positivstellensatz certificates, and rejects $13/13$ injected negative-control falsehood mutants calling the validator functions directly.
-  \item \textbf{Zero-import Lean~4 formalization} (\textup{\texttt{lean/}}, toolchain \textup{\texttt{leanprover/\allowbreak lean4:\allowbreak v4.37.1}})\textbf{:} Formalizes $16$ exported theorems over \textup{\texttt{Init}} alone (\textup{\texttt{Rat}} and \textup{\texttt{Int}}, zero external dependencies, zero \textup{\texttt{sorry}}, zero \textup{\texttt{native\_\allowbreak decide}}, and standard kernel axioms \textup{\texttt{[propext,\allowbreak\ Classical.choice,\allowbreak\ Quot.sound]}} audited via \textup{\texttt{\#print axioms}} in \textup{\texttt{lean/\allowbreak Verify.lean}}):
+  verifies all triangle, four-point Ptolemy, four-point Berg--Nikolaev, constant row-potential ($\|p^* - \frac{1}{6}\mathbf{1}_6\|_1 = \frac{3}{11}$), exact KKT face-capacity $Z(D) = 1$, and $3^{n-1}$-coloring $L_3(W)$ claims for $K_4 \vee K_3$, $K_4 \sqcup K_3$, $K_4(3) \sqcup K_3(4)$, and $\mathrm{Cone}(K_{4,3})$; checks full rank $21/21$ of the $32 \times 21$ KKT Jacobian at $D_7^*$; performs canonical enumeration of all $156$ six-vertex simple graphs and all $35$ isolate-free disconnected seven-vertex simple graphs; verifies all $716$ leaves of the three-orbit diameter-pair guillotine box certificate on $K_5 \sqcup K_2$ (\textup{\texttt{k5\_\allowbreak disjoint\_\allowbreak k2\_\allowbreak box\_\allowbreak cert.json}}), all $95$ single-leaf Positivstellensatz certificates ($70$ connected six-vertex, $21$ isolate-free disconnected seven-vertex, and $4$ connected seven-vertex in \textup{\texttt{deg2\_\allowbreak lp\_\allowbreak equality\_\allowbreak certs.json}}), and every structural pullback in Theorem~\ref{thm:disc7-classification}; and rejects $16/16$ injected negative-control falsehood mutants calling the validator functions directly.
+  \item \textbf{Zero-import Lean~4 formalization} (\textup{\texttt{lean/}}, toolchain \textup{\texttt{leanprover/\allowbreak lean4:\allowbreak v4.37.1}})\textbf{:} Formalizes $18$ exported theorems over \textup{\texttt{Init}} alone (\textup{\texttt{Rat}} and \textup{\texttt{Int}}, zero external dependencies, zero \textup{\texttt{sorry}}, zero \textup{\texttt{native\_\allowbreak decide}}, and standard kernel axioms \textup{\texttt{[propext,\allowbreak\ Classical.choice,\allowbreak\ Quot.sound]}} audited via \textup{\texttt{\#print axioms}} in \textup{\texttt{lean/\allowbreak Verify.lean}}):
 \begin{verbatim}
 cd lean
 lake build PtolemaicTripodThresholds Verify
 \end{verbatim}
-  covering universal two-site and three-site mass tests and Winters's tripod ceiling (\textup{\texttt{Basic.lean}}), exhaustive $729$-coloring verification, canonical $(3, 3, 2)$ tripod attainment, five-square rational SOS copositivity, and strict separation $\frac{9801}{1600} > \frac{49}{8}$ on $K_4 \vee K_3$ (\textup{\texttt{Wedge\allowbreak K4K3.lean}}), and exhaustive $2{,}187$-coloring bounds, exact $\BPZ = \frac{25}{4}$ and $21$ constants, Pythagorean $(65, 72, 97)$ and $(336, 377, 505)$ $\mathrm{Cone}(K_{4,3})$ rational $\CAT$ witnesses, Berg--Nikolaev violation at $D_7^*$, and the $\frac{3397}{544} < \frac{25}{4}$ Berg--Nikolaev box and $(S_4 \times S_3)$-invariant bounds on $K_4 \sqcup K_3$ (\textup{\texttt{Disjoint\allowbreak K4K3.lean}}).
+  covering universal two-site and three-site mass tests and the tripod envelope ceiling (\textup{\texttt{Basic.lean}}); exhaustive $2{,}187$-coloring bounds, exact $\BPZ = \frac{25}{4}$ and $21$ constants, Pythagorean $(65, 72, 97)$ and $(336, 377, 505)$ $\mathrm{Cone}(K_{4,3})$ rational $\CAT$ witnesses, Berg--Nikolaev violation at $D_7^*$, and the $\frac{3397}{544} < \frac{25}{4}$ Berg--Nikolaev box and $(S_4 \times S_3)$-invariant bounds on $K_4 \sqcup K_3$ (\textup{\texttt{Disjoint\allowbreak K4K3.lean}}); and exhaustive $729$-coloring verification, canonical $(3, 3, 2)$ tripod attainment, five-square rational SOS copositivity, strict separation $\frac{9801}{1600} > \frac{49}{8}$, Berg--Nikolaev violation, and constant potential $D^* p^* = \frac{1}{2}\mathbf{1}_6$ with $\|p^* - \frac{1}{6}\mathbf{1}_6\|_1 = \frac{3}{11}$ on $K_4 \vee K_3$ (\textup{\texttt{Wedge\allowbreak K4K3.lean}}).
 \end{enumerate}
 
 \subsection*{AI Contributions and Disclosure}
-This research was directed and verified by Justin Bronder using an adversarial multi-model workflow. Floating-point GPU and linear-programming solvers were used solely for candidate discovery and dual multiplier extraction. As detailed in Table~\ref{tab:summary}, continuous-parameter and geometric embedding steps (arbitrary $w > 0$ in Theorem~\ref{thm:disjoint-ptol}, Gromov's Link Theorem on $\mathrm{Cone}(K_{4,3})$ in Theorem~\ref{thm:cat0-cone}, Lemma~\ref{lem:pair-soc}, and the $|V| \le 5$ and disconnected $|V| = 6$ external inputs of \cite{WCLG26,Win26b}) are proved analytically, while all discrete coloring ceilings, rational sum-of-squares and Berg--Nikolaev bounds, KKT rank audits, and Positivstellensatz dual certificates are verified by the zero-import Lean~4.37.1 kernel and/or the standalone zero-float rational verifier audited by $13$ negative-control mutation tests. Hexagon disclosure: \emph{text origin}, primarily AI-generated; \emph{human understanding}, substantial review of proof architecture and exact verification gates, awaiting independent human peer review.
+This research was directed and verified by Justin Bronder using an adversarial multi-model workflow. Floating-point GPU and linear-programming solvers were used solely for candidate discovery and dual multiplier extraction. As detailed in Table~\ref{tab:summary}, continuous-parameter and geometric embedding steps (arbitrary $w > 0$ in Theorem~\ref{thm:disjoint-ptol}, Gromov's Link Theorem on $\mathrm{Cone}(K_{4,3})$ in Theorem~\ref{thm:cat0-cone}, Lemma~\ref{lem:diamond-k3}, Lemma~\ref{lem:pair-soc}, and the cited inputs of \cite{WCLG26,Tom26a,Rum26c,Win26b}) are proved analytically, while all discrete coloring ceilings, rational sum-of-squares and Berg--Nikolaev bounds, constant-potential $\ell_1$ radii, KKT rank audits, and Positivstellensatz and guillotine box certificates are verified by the zero-import Lean~4.37.1 kernel and/or the standalone zero-float rational verifier audited by $16$ negative-control mutation tests. Hexagon disclosure: \emph{text origin}, primarily AI-generated; \emph{human understanding}, substantial review of proof architecture and exact verification gates, awaiting independent human peer review.
 
 \begin{thebibliography}{99}
 
@@ -635,11 +705,23 @@ T.~Foertsch, A.~Lytchak, and V.~Schroeder, \emph{Nonpositive curvature and the P
 \bibitem{Gre26b}
 M.~Grenfell, \emph{The limiting Ptolemaic gap for triangle decompositions}, Hexagon preprint \href{https://hexagonmath.org/2612.03155v1}{hexagon:2612.03155v1}, December~17, 2026.
 
+\bibitem{Jiang26gap}
+W.~Jiang, \emph{A strict Ptolemy--Zhou relaxation gap for a fixed six-vertex graph tensor}, preprint, \href{https://github.com/WenJ234/graph-tensor-asymptotic-rank}{\texttt{github.com/\allowbreak WenJ234/\allowbreak graph-tensor-\allowbreak asymptotic-rank}}, December~1, 2026.
+
 \bibitem{Lep26a}
 P.~Lepiarz, \emph{The sharp Ptolemaic gap for graphs with a triangle decomposition}, Hexagon preprint \href{https://hexagonmath.org/2612.01641v3}{hexagon:2612.01641v3}, December~18, 2026.
 
 \bibitem{Lep26b}
 P.~Lepiarz, \emph{Fractional obstruction packing and the Ptolemaic gap}, Hexagon preprint \href{https://hexagonmath.org/2612.03802v1}{hexagon:2612.03802v1}, December~18, 2026.
+
+\bibitem{Rum26}
+K.~Rumiantsev, \emph{Exact asymptotic ranks of two seven-vertex graph tensors}, Zenodo preprint, \href{https://doi.org/10.5281/zenodo.25457531}{doi:10.5281/zenodo.25457531}, December~20, 2026.
+
+\bibitem{Rum26b}
+K.~Rumiantsev, \emph{The asymptotic rank of the graph tensor of a five-clique and a triangle sharing a vertex}, Hexagon preprint \href{https://hexagonmath.org/2612.05268v1}{hexagon:2612.05268v1}, December~21, 2026.
+
+\bibitem{Rum26c}
+K.~Rumiantsev, \emph{Asymptotic ranks of connected seven-vertex graph tensors}, Hexagon preprint \href{https://hexagonmath.org/2612.06034v1}{hexagon:2612.06034v1}, December 2026.
 
 \bibitem{Tom26a}
 T.~S.~Tomar, \emph{Euclidean prices for tensors and graphs (version~10)}, Hexagon preprint \href{https://hexagonmath.org/2612.00226v10}{hexagon:2612.00226v10}, December~27, 2026.
@@ -655,6 +737,12 @@ J.~Winters, \emph{Sharp cut bounds for Ptolemy--Zhou metrics}, Hexagon preprint 
 
 \bibitem{Win26b}
 J.~Winters, \emph{Simultaneous tripod covers for triangles and disconnected six-vertex graph tensors}, Hexagon preprint \href{https://hexagonmath.org/2612.11535v1}{hexagon:2612.11535v1}, December~29, 2026.
+
+\bibitem{Win26c}
+J.~Winters, \emph{Tight tripod decompositions near uniform mass on six sites}, Hexagon preprint \href{https://hexagonmath.org/2612.12940v1}{hexagon:2612.12940v1}, December~30, 2026.
+
+\bibitem{Win26d}
+J.~Winters, \emph{A pentagonal correction to the quadratic bound for shared prices}, Hexagon preprint \href{https://hexagonmath.org/2612.12951v1}{hexagon:2612.12951v1}, December~31, 2026.
 
 \bibitem{YG26}
 R.~Yan and T.~Gan, \emph{A three-group formula for the universal asymptotic rank exponent of tensors}, Hexagon preprint \href{https://hexagonmath.org/2612.05934v1}{hexagon:2612.05934v1}, December 2026.

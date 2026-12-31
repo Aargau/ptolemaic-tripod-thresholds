@@ -2,17 +2,18 @@ Ancillary Zero-Float Python Verifier and Exact Rational Certificates
 ====================================================================
 
 Manuscript:
-  Sharp Vertex Thresholds and CAT(0) Separations for Simultaneous Tripod
-  Covers of Ptolemaic Graph Relaxations
+  Disconnected Seven-Vertex Thresholds, CAT(0) Euclidean-Cone Separations,
+  and Formal Certificates for Simultaneous Tripod Covers of Ptolemaic
+  Graph Relaxations
   Author: Justin Bronder (Corabo Inc., bronder@corabo.com)
-  Date:   December 30, 2026
+  Date:   December 31, 2026
 
 Requirements:
   - Python 3.10+ standard library ONLY (zero third-party packages).
   - Zero floating-point literals or type references in the verifier script
     (enforced at startup via ast.parse) and zero floating-point tokens in
     JSON certificate files (enforced via json.loads parse_float hook).
-  - Every file in this directory is uncompressed plain text (< 3.0 MiB each;
+  - Every file in this directory is uncompressed plain text (< 1.1 MiB each;
     zero nested archives).
 
 Quick Verification Command (run from repository root or anc/ parent):
@@ -25,14 +26,7 @@ Companion Zero-Import Lean 4 Formalization (lean/, toolchain leanprover/lean4:v4
 File Inventory:
   1. verify_tripod_thresholds.py
      Pure-stdlib zero-float exact rational verifier checking:
-       - Connected 6-vertex threshold n^* = 6 on G#083 = K_4 v K_3 (6 vertices,
-         9 edges): closed-form Ptolemaic witness D^* = (33/50, 33/50, 33/40,
-         33/64, 33/80) achieving W : D^* = 9801/1600 > 49/8 = L_3(K_4 v K_3)
-         and high-precision interior witness, with all 60 triangle inequalities,
-         all 45 four-point Ptolemy inequalities, exact KKT face capacity
-         Z(D^*) = 1 across all 2^6 - 7 = 57 faces, and all 3^5 = 243 reduced
-         3-colorings verified in exact fractions.Fraction arithmetic.
-       - Disconnected 7-vertex threshold n_disc^* = 7 and three-way separation
+       - Disconnected 7-vertex threshold n_disc^* = 7 and CAT(0) separations
          on K_4 u K_3: exact Ptolemaic optimum D_7^* = (2/3, 3/4, 1/2)
          achieving B_PZ(K_4 u K_3) = 25/4 > 49/8 = L_3(K_4 u K_3), weighted
          K_4(3) u K_3(4) achieving B_PZ = 21 > 144/7 = L_3 (ratio 49/48),
@@ -41,22 +35,40 @@ File Inventory:
          (2,2)-Ptolemy Jacobian at D_7^*, and exact Pythagorean (65, 72, 97)
          and (336, 377, 505) rational metrics on the CAT(0) Euclidean cone
          Cone(K_{4,3}) achieving 404/65 and 10490/1681 (> 49/8).
+       - Complete classification of all 35 isolate-free disconnected 7-vertex
+         simple graphs (21 of split 5+2, 12 of split 4+3, 2 of split 3+2+2):
+         pure-stdlib canonical enumeration, pairwise non-isomorphism, 21
+         single-leaf global Degree-2 Positivstellensatz certificates, 716-leaf
+         3-orbit diameter-pair guillotine box certificate on K_5 u K_2 plus
+         subgraph monotonicity on (K_5 - e) u K_2, weighted triangle-envelope
+         decomposition of diamond u K_3, 4 edge-disjoint vertex-splitting
+         pullbacks to r K_3 u s K_2, and 6 direct Winters/WCLG structural
+         checks, confirming 34 equalities and K_4 u K_3 as the unique
+         isolate-free disconnected 7-vertex separator.
+       - Closed-form 5-integer negative-type Ptolemaic witness D^* = (33/50,
+         33/50, 33/40, 33/64, 33/80) on connected 6-vertex G#083 = K_4 v K_3
+         achieving W : D^* = 9801/1600 > 49/8 = L_3(K_4 v K_3), closed-form
+         Berg-Nikolaev violation (231/1600)^2 = 53361/2560000 > 0, and
+         constant row potential D^* p^* = (1/2) 1_6 at p^* = (10,5,5,5,4,4)/33
+         with ||p^* - (1/6) 1_6||_1 = 3/11 (bounding Winters's 6-site radius).
        - Pure-stdlib canonical S_6 enumeration of all 156 simple 6-vertex
-         graphs (112 connected + 44 disconnected), exact Degree-2 RLT /
-         copositive LP Positivstellensatz equality certificates proving
-         B_PZ(G) = L_3(G) for 70 connected 6-vertex simple graphs and 4 named
-         7-vertex simple graphs (K_7, F_7^- = K_7 \ K_3, W_6, K_{3,4}), and
-         partition audit of the remaining 41 primal-census 6-vertex graphs.
-       - 13-mutant adversarial negative-control --selftest calling the real
+         graphs and subdivision-free single-leaf global Degree-2 LP
+         certificates for 70/111 connected 6-vertex graphs and 4 benchmark
+         connected 7-vertex graphs (K_7, F_7^- = K_7 \ K_3, W_6, K_{3,4}).
+       - 16-mutant adversarial negative-control --selftest calling the real
          validator functions directly.
 
   2. separation_witnesses_6v_7v.json
-     Exact rational witness matrices (W, D), simplex maximizers p^*,
+     Exact rational witness matrices (W, D), constant-potential maximizer p^*,
      Pythagorean Cone(K_{4,3}) triples, and 32 x 21 KKT Jacobian matrix for
      K_4 v K_3, K_4 u K_3, and K_4(3) u K_3(4).
 
   3. deg2_lp_equality_certs.json
-     Exact rational Degree-2 RLT / copositive LP dual Positivstellensatz
-     certificates for 70 connected 6-vertex simple graphs and 4 named 7-vertex
-     simple graphs (K_7, F_7^- = K_7 \ K_3, W_6, K_{3,4}), together with the
-     exact L_3 census table for the remaining 41 connected 6-vertex graphs.
+     Subdivision-free single-leaf rational Degree-2 Positivstellensatz
+     certificates for 70 connected 6-vertex graphs, 21 isolate-free
+     disconnected 7-vertex graphs, and 4 benchmark connected 7-vertex graphs,
+     plus the complete 35-graph isolate-free disconnected 7-vertex census.
+
+  4. k5_disjoint_k2_box_cert.json
+     716-leaf 3-orbit diameter-pair binary guillotine box-subdivision
+     Positivstellensatz certificate proving B_PZ(K_5 u K_2) <= 36/5.
