@@ -1,0 +1,12 @@
+name = "ptolemaicTripodThresholds"
+version = "0.1.0"
+defaultTargets = ["PtolemaicTripodThresholds", "Verify"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "PtolemaicTripodThresholds"
+
+[[lean_lib]]
+name = "Verify"
