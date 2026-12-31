@@ -112,7 +112,16 @@
       "5/33",
       "4/33",
       "4/33"
-    ]
+    ],
+    "berg_nikolaev_quadruple": [
+      1,
+      4,
+      2,
+      5
+    ],
+    "expected_bn_lhs_minus_rhs": "53361/2560000",
+    "expected_constant_potential": "1/2",
+    "expected_l1_dist_to_uniform": "3/11"
   },
   "K4_wedge_K3_interior": {
     "name": "K_4 v K_3 (Connected 6-vertex simple graph G#083, 9 edges) - interior high-precision witness",

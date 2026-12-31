@@ -16,6 +16,8 @@ Lean 4 kernel axioms only.
 #print axioms PtolemaicTripodThresholds.wedgeK4K3_tripod_attains_49_div_8
 #print axioms PtolemaicTripodThresholds.wedgeWitnessD_five_square_sos
 #print axioms PtolemaicTripodThresholds.wedgeK4K3_strict_ptolemaic_separation
+#print axioms PtolemaicTripodThresholds.wedgeWitnessD_violates_berg_nikolaev
+#print axioms PtolemaicTripodThresholds.wedgeWitnessD_constant_potential_and_l1_radius
 #print axioms PtolemaicTripodThresholds.disjointK4K3_L3_upper_bound
 #print axioms PtolemaicTripodThresholds.weightedK4K3_3_4_L3_upper_bound
 #print axioms PtolemaicTripodThresholds.disjointWitnessD7_block_sos
